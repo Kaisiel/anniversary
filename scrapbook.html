@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#bdddf7">
+    <meta name="description" content="The rest of our anniversary scrapbook.">
+    <title>Our Scrapbook</title>
+    <link rel="stylesheet" href="scrapbook.css?v=20261224g">
+    <link rel="stylesheet" href="blue.css">
+    <link rel="stylesheet" href="storybook.css">
+    <script src="scrapbook.js?v=20261224h" defer></script>
+  </head>
+  <body>
+    <a class="scrapbook-back" href="anniversary.html" aria-label="Back to anniversary home">←</a>
+    <header class="scrapbook-hero">
+      <p class="eyebrow">THE REST OF OUR STORY</p>
+      <nav class="scrapbook-nav" aria-label="Scrapbook sections">
+        <a href="#gallery"><span aria-hidden="true">▧</span><small>Gallery</small></a>
+        <a href="#open-when"><span aria-hidden="true">✉</span><small>Letters</small></a>
+        <a href="#soundtrack"><span aria-hidden="true">♫</span><small>Soundtrack</small></a>
+        <a href="#quiz"><span aria-hidden="true">♡</span><small>Quiz</small></a>
+        <a href="#bucket"><span aria-hidden="true">✓</span><small>Bucket list</small></a>
+        <a href="#future"><span aria-hidden="true">⌖</span><small>Future</small></a>
+        <a href="#jar"><span aria-hidden="true">◉</span><small>Memory jar</small></a>
+        <a href="#anniversary-letter"><span aria-hidden="true">✒</span><small>Letter</small></a>
+        <a href="#final"><span aria-hidden="true">✦</span><small>Surprise</small></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="scrap-section gallery-section" id="gallery">
+        <header class="section-heading"><span class="eyebrow">LITTLE MOMENTS, BIG MEMORIES</span><h2>Our Memory Gallery</h2><p>A collection of moments I wish I could relive again and again.</p></header>
+        <div class="gallery-tools"><span>All of our photos and videos.</span></div>
+        <div class="scrap-gallery" id="scrapGallery"></div>
+      </section>
+
+      <section class="scrap-section open-section" id="open-when">
+        <header class="section-heading"><span class="eyebrow">A LETTER FOR EVERY MOMENT</span><h2>Open When...</h2><p>A little something for whenever you need it.</p></header>
+        <div class="letter-envelopes" id="letterEnvelopes"></div>
+      </section>
+
+      <section class="scrap-section music-section" id="soundtrack">
+        <header class="section-heading"><span class="eyebrow">SOUNDS LIKE US</span><h2>Our Little Soundtrack</h2><p>Some songs just feel like memories of us.</p></header>
+        <div class="music-console">
+          <div class="album-card"><div class="album-art" id="albumArt"><span id="albumSymbol">♫</span><iframe id="trackVideoFrame" title="Song music or lyrics video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen hidden></iframe><button type="button" id="openTrackVideo" class="album-video-button" aria-label="Open a music or lyrics video in YouTube" hidden>▶ Video</button></div><div class="visualizer" id="visualizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="player-panel"><p class="eyebrow">NOW PLAYING</p><h3 id="trackTitle">Loading songs...</h3><p id="trackArtist">Our bundled soundtrack</p><div class="player-controls"><button type="button" id="previousTrack" aria-label="Previous track">|‹</button><button type="button" id="playTrack" aria-label="Play" class="play-control">▶</button><button type="button" id="nextTrack" aria-label="Next track">›|</button></div><div class="track-progress"><span id="trackCurrent">0:00</span><input id="trackSeek" type="range" min="0" max="100" value="0" aria-label="Track position"><span id="trackDuration">0:00</span></div><label class="volume-control">Volume <input id="trackVolume" type="range" min="0" max="1" step="0.01" value="0.75"></label><p class="music-note">Choose a song below, or use the arrows.</p>
+            <button type="button" class="track-picker-toggle" id="trackPickerToggle" aria-expanded="false" aria-controls="trackList">Choose a song <span aria-hidden="true">⌄</span></button>
+            <section class="track-list" id="trackList" aria-label="Choose a song" hidden></section>
+          </div>
+        </div>
+        <audio id="audioPlayer" preload="metadata"></audio>
+      </section>
+
+      <section class="scrap-section quiz-section" id="quiz">
+        <header class="section-heading"><span class="eyebrow">A LITTLE MEMORY TEST</span><h2>How Well Do You Know Us?</h2><p>Let's see how many little details you remember.</p></header>
+        <div class="quiz-card"><div class="quiz-meter"><span id="quizMeter"></span></div><p class="quiz-count" id="quizCount">Question 1 of 5</p><h3 id="quizQuestion">Where did our story begin?</h3><div id="quizAnswers" class="quiz-answers"></div><p id="quizFeedback" class="quiz-feedback" aria-live="polite"></p><button type="button" id="quizNext" class="soft-button" hidden>Next question →</button></div>
+      </section>
+
+      <section class="scrap-section bucket-section" id="bucket">
+        <header class="section-heading"><span class="eyebrow">MORE MEMORIES TO MAKE</span><h2>Our Little Bucket List</h2><p>We've made so many memories, but there are still so many waiting for us.</p></header>
+        <div class="bucket-progress"><span id="bucketProgressText">0 completed</span><span class="bucket-progress__track"><i id="bucketProgressFill"></i></span></div>
+        <form id="bucketAddForm" class="bucket-add"><input id="bucketNewItem" type="text" maxlength="90" placeholder="Add a little adventure..." aria-label="New bucket list activity"><button class="soft-button" type="submit">Add</button></form>
+        <div class="bucket-list" id="bucketList"></div>
+      </section>
+
+      <section class="scrap-section future-section" id="future">
+        <header class="section-heading"><span class="eyebrow">DREAMS WE HAVE YET TO MAKE</span><h2>A Future With You</h2><p>There are still so many little things I want to experience by your side.</p></header>
+        <div class="future-cards" id="futureCards"></div>
+      </section>
+
+      <section class="scrap-section jar-section" id="jar">
+        <header class="section-heading"><span class="eyebrow">A JAR FULL OF US</span><h2>Pick a Memory</h2><p>You never know which little memory you'll find.</p></header>
+        <div class="jar-interaction"><div class="memory-jar-art" aria-hidden="true"><span class="jar-lid"></span><span class="jar-glass"><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="memory-note" id="memoryNote"><span class="eyebrow">A NOTE FROM THE JAR</span><p id="memoryText">A little memory is waiting inside.</p></div></div>
+        <button type="button" class="soft-button jar-button" id="pickMemory">Pick a Memory</button>
+      </section>
+
+      <section class="scrap-section anniversary-letter-section" id="anniversary-letter">
+        <header class="section-heading"><span class="eyebrow">A LETTER FROM MY HEART</span><h2>To My Favorite Person</h2><p>A few words I want you to keep.</p></header>
+        <button type="button" class="letter-open-button" id="unfoldLetter"><span aria-hidden="true">✉</span> Open my letter</button>
+        <article class="unfolded-letter" id="unfoldedLetter" hidden>
+          <nav class="letter-tabs" aria-label="Letter chapters"><button type="button" class="is-active" data-letter="past">The Past</button><button type="button" data-letter="present">The Present</button><button type="button" data-letter="future">The Future</button></nav>
+          <div class="letter-paper"><span class="paper-mark" aria-hidden="true">♡</span><p id="letterChapterText"></p><p class="letter-signature">With all my love,<br><span>Myloveee</span></p></div>
+        </article>
+      </section>
+
+      <section class="finale-section" id="final">
+        <div class="finale-stars" aria-hidden="true"><i>✦</i><i>·</i><i>✧</i><i>·</i><i>✦</i></div>
+        <p class="eyebrow">AND THIS IS JUST THE BEGINNING</p><h2>Happy First Anniversary,<br><em>Loveeee</em></h2><p class="finale-subtitle">Twelve months down, and so many more memories to make.</p>
+        <div class="countdown-panel"><span class="eyebrow">COUNTDOWN TO A DATE YOU CHOOSE</span><label>Set a date and time<input id="anniversaryDate" type="datetime-local"></label><div id="countdown" class="countdown" aria-live="polite"><span>Choose your special date</span></div></div>
+        <button type="button" class="final-surprise-button" id="oneLastSurprise">One Last Surprise</button>
+        <div class="final-message" id="finalMessage" hidden><div class="final-photo"><input id="finalPhotoUpload" type="file" accept="image/*" aria-label="Add a final photograph"><span>Add a favorite photograph</span><img id="finalPhoto" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" hidden></div><p>Thank you for being part of my life and for making this first year so special. Here's to all the memories we've made and all the ones still waiting for us. I love you, always.</p><span class="signature">Always yours</span></div>
+      </section>
+    </main>
+
+    <div class="gallery-lightbox" id="galleryLightbox" hidden><button class="lightbox-scrim" type="button" data-lightbox-close aria-label="Close photo"></button><section class="lightbox-content" role="dialog" aria-modal="true" aria-label="Memory viewer"><button class="lightbox-close" type="button" data-lightbox-close aria-label="Close">×</button><button class="lightbox-arrow lightbox-prev" type="button" id="lightboxPrev" aria-label="Previous photo">‹</button><img id="lightboxImage" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt=""><video id="lightboxVideo" controls preload="metadata" loop hidden></video><button class="lightbox-arrow lightbox-next" type="button" id="lightboxNext" aria-label="Next photo">›</button></section></div>
+    <div class="letter-modal" id="letterModal" hidden><button class="letter-modal__scrim" type="button" data-letter-close aria-label="Close letter"></button><section class="letter-modal__paper" role="dialog" aria-modal="true" aria-labelledby="letterModalTitle"><button type="button" data-letter-close class="letter-modal__close" aria-label="Close">×</button><span class="eyebrow" id="letterModalPrompt"></span><h2 id="letterModalTitle">A letter for you</h2><p id="letterModalBody">Your personal letter will appear here.</p><span class="signature">Always here for you</span></section></div>
+  </body>
+</html>

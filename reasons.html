@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#bdddf7">
+    <meta name="description" content="One hundred little love notes.">
+    <title>100 Reasons Why I Love You</title>
+    <link rel="stylesheet" href="reasons.css">
+    <link rel="stylesheet" href="blue.css">
+    <link rel="stylesheet" href="storybook.css">
+    <script src="reasons.js?v=3" defer></script>
+  </head>
+  <body>
+    <a class="reasons-back" href="anniversary.html" aria-label="Back to the anniversary home">←</a>
+
+    <header class="reasons-intro">
+      <p class="reasons-kicker">A HUNDRED LITTLE THINGS</p>
+      <h1>100 Reasons <span>Why I Love You</span></h1>
+      <p class="reasons-subtitle">Some are big, some are small, but every single one reminds me how special you are.</p>
+      <span class="intro-envelope" aria-hidden="true"><span></span></span>
+    </header>
+
+    <main class="reasons-main">
+      <section class="reasons-collection" aria-label="Love note collection">
+        <div class="reasons-progress-row">
+          <p class="reasons-progress" id="reasonsProgress" aria-live="polite">0 / 100 reasons discovered</p>
+          <span class="reasons-progress-line" aria-hidden="true"><span id="progressFill"></span></span>
+        </div>
+        <div class="reasons-grid" id="reasonsGrid" role="group" aria-label="100 unopened love notes"></div>
+        <div class="random-reason-wrap">
+          <button class="random-reason" id="randomReason" type="button"><span aria-hidden="true">✦</span> Pick a random reason</button>
+        </div>
+        <section class="all-reasons" id="allReasons" aria-live="polite" hidden>
+          <span aria-hidden="true">✦</span>
+          <p>You made it through all 100. But honestly, I could keep going.</p>
+        </section>
+      </section>
+    </main>
+
+    <div class="reason-modal" id="reasonModal" hidden>
+      <button class="reason-modal__scrim" type="button" data-close-reason aria-label="Close reason"></button>
+      <section class="reason-modal__card" role="dialog" aria-modal="true" aria-label="Love note" aria-describedby="reasonBody">
+        <button class="reason-modal__close" type="button" data-close-reason aria-label="Close reason">×</button>
+        <p class="reason-modal__category" id="reasonCategory"></p>
+        <span class="reason-modal__number" id="reasonNumber">01</span>
+        <div class="reason-modal__heart" aria-hidden="true">♥</div>
+        <p class="reason-modal__body" id="reasonBody"></p>
+      </section>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,327 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&family=Caveat:wght@400;500&display=swap');
+
+:root {
+  --motif-ivory: #f3efe6;
+  --motif-paper: #e8e0d3;
+  --motif-parchment: #dcd1c0;
+  --motif-ink: #292b2b;
+  --motif-blue: #253746;
+  --motif-slate: #8798a4;
+  --motif-rose: #b88788;
+  --motif-blush: #d7bdb5;
+  --motif-brass: #a58b65;
+}
+
+/* Delicate analog grain shared only as a light finishing layer */
+body {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(41,43,43,.012) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(93deg, rgba(41,43,43,.008) 0 1px, transparent 1px 11px),
+    radial-gradient(circle at 11% 9%, rgba(255,255,255,.42), transparent 24%),
+    radial-gradient(circle at 86% 74%, rgba(165,139,101,.025), transparent 26%) !important;
+}
+
+/* Quiet pressed-flower and postal details around page edges */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+}
+body::before {
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 3% 22%, rgba(184,135,136,.10) 0 8px, transparent 9px),
+    radial-gradient(ellipse at 3.5% 21.2%, rgba(184,135,136,.08) 0 5px, transparent 6px),
+    radial-gradient(ellipse at 97% 68%, rgba(135,152,164,.10) 0 9px, transparent 10px),
+    linear-gradient(128deg, transparent 49.88%, rgba(41,43,43,.018) 49.94%, transparent 50.03%) 0 0/180px 180px;
+}
+body::after {
+  right: 18px;
+  bottom: 24px;
+  width: 104px;
+  height: 104px;
+  border: 1px solid rgba(41,43,43,.055);
+  border-radius: 50%;
+  box-shadow: 0 0 0 7px rgba(41,43,43,.018), inset 0 0 0 12px rgba(255,255,255,.10);
+}
+
+/* HOME: night sky, moon, stars and a low paper edge */
+.mail-scene {
+  background:
+    radial-gradient(circle at 72% 30%, rgba(135,152,164,.42), transparent 21%),
+    radial-gradient(circle at 16% 18%, rgba(243,239,230,.12) 0 2px, transparent 3px),
+    radial-gradient(circle at 81% 14%, rgba(243,239,230,.14) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 32% 70%, rgba(243,239,230,.10) 0 1.5px, transparent 2.5px),
+    linear-gradient(145deg, #253746 0%, #1d3040 70%, #172638 100%) !important;
+  background-size: auto, 210px 190px, 260px 230px, 300px 260px, auto;
+}
+.mail-scene::before {
+  width: min(42vw, 570px);
+  height: 1px;
+  border: 0;
+  border-radius: 0;
+  right: -70px;
+  top: 18%;
+  background: rgba(182,194,199,.12);
+  box-shadow: 0 34px rgba(182,194,199,.055), 0 68px rgba(182,194,199,.035);
+}
+.mail-scene::after {
+  position: absolute;
+  left: 24px;
+  bottom: 22px;
+  color: rgba(243,239,230,.38);
+  content: "PRIVATE ARCHIVE  •  001";
+  font-family: "DM Sans", sans-serif;
+  font-size: .54rem;
+  letter-spacing: .22em;
+}
+
+/* Letter sheets: warm stationery and a faint fold */
+.anniversary-page,
+.christmas-page {
+  background:
+    linear-gradient(90deg, transparent 0 9%, rgba(165,139,101,.055) 9.1%, transparent 9.3%),
+    repeating-linear-gradient(0deg, transparent 0 38px, rgba(41,43,43,.045) 39px),
+    var(--motif-ivory) !important;
+}
+.anniversary-page__inner,
+.christmas-page__inner {
+  border: 1px solid rgba(41,43,43,.16);
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.18), transparent 48%),
+    var(--motif-ivory);
+  box-shadow: 10px 14px 0 rgba(41,43,43,.055), 18px 22px 42px rgba(41,43,43,.09);
+}
+
+/* Anniversary page: archive wall atmosphere */
+body:has(.hero) {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 16%, rgba(41,43,43,.018) 16.2%, transparent 16.4%),
+    linear-gradient(145deg, var(--motif-ivory), var(--motif-paper)) !important;
+}
+.hero {
+  background:
+    radial-gradient(circle at 78% 26%, rgba(182,194,199,.22), transparent 25%),
+    var(--motif-ivory) !important;
+}
+.hero::before {
+  border-color: rgba(41,43,43,.09);
+  box-shadow: 0 0 0 16px rgba(41,43,43,.018);
+}
+
+/* Story: pale exhibition wall with architectural lines */
+body:has(.story-intro) {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 15.8%, rgba(41,43,43,.025) 16%, transparent 16.2%),
+    radial-gradient(circle at 82% 18%, rgba(243,239,230,.52), transparent 28%),
+    var(--motif-paper) !important;
+}
+.timeline::before {
+  background: linear-gradient(transparent, rgba(41,43,43,.22) 8%, rgba(41,43,43,.22) 92%, transparent) !important;
+}
+
+/* Reasons: faint notebook grid and low-opacity printed numbers */
+body:has(.reasons-intro) {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 31px, rgba(41,43,43,.032) 32px),
+    repeating-linear-gradient(90deg, transparent 0 31px, rgba(41,43,43,.018) 32px),
+    var(--motif-ivory) !important;
+}
+.reasons-grid::before {
+  position: absolute;
+  z-index: -1;
+  left: -40px;
+  top: 40px;
+  content: "100";
+  color: rgba(184,135,136,.055);
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(10rem, 24vw, 19rem);
+  line-height: 1;
+  pointer-events: none;
+}
+.reasons-grid { position: relative; }
+
+/* Scrapbook: parchment table, paper fragments and subtle shadows */
+body:has(.scrapbook-hero) {
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(255,255,255,.34), transparent 18%),
+    radial-gradient(ellipse at 88% 70%, rgba(165,139,101,.055), transparent 20%),
+    repeating-linear-gradient(0deg, rgba(41,43,43,.010) 0 1px, transparent 1px 7px),
+    var(--motif-paper) !important;
+}
+.scrapbook-hero {
+  background:
+    linear-gradient(90deg, transparent 0 7%, rgba(41,43,43,.025) 7.2%, transparent 7.4%),
+    transparent;
+}
+.gallery-section,
+.gallery-section .section-heading {
+  position: relative;
+}
+.gallery-section::before {
+  position: absolute;
+  z-index: -1;
+  right: 2%;
+  bottom: 3%;
+  width: 120px;
+  height: 70px;
+  border: 1px solid rgba(41,43,43,.045);
+  content: "";
+  transform: rotate(-8deg);
+  box-shadow: 12px 13px 0 rgba(255,255,255,.12);
+}
+
+/* Open-when: postal desk and low-opacity envelope outlines */
+.open-section {
+  background:
+    repeating-linear-gradient(135deg, transparent 0 132px, rgba(41,43,43,.018) 133px 134px),
+    radial-gradient(circle at 12% 32%, rgba(184,135,136,.10), transparent 20%),
+    linear-gradient(145deg, #f0e8df, #e8ddd2) !important;
+}
+.open-section::before {
+  position: absolute;
+  right: 5%;
+  top: 44px;
+  width: 150px;
+  height: 92px;
+  border: 1px solid rgba(41,43,43,.055);
+  content: "";
+  transform: rotate(4deg);
+  clip-path: polygon(0 0,100% 0,50% 72%);
+  pointer-events: none;
+}
+.open-envelope::after {
+  position: absolute;
+  right: 10px;
+  top: 9px;
+  width: 36px;
+  height: 36px;
+  border: 1px dotted rgba(41,43,43,.20);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+/* Soundtrack: midnight record sleeve with fine grooves */
+.music-section {
+  background:
+    radial-gradient(circle at 76% 34%, rgba(135,152,164,.18), transparent 22%),
+    repeating-radial-gradient(circle at 78% 46%, transparent 0 38px, rgba(182,194,199,.028) 39px 40px),
+    linear-gradient(145deg, #172638, #263d55) !important;
+}
+.music-section::before {
+  position: absolute;
+  left: 28px;
+  bottom: 24px;
+  color: rgba(243,239,230,.24);
+  content: "LISTENING ARCHIVE  •  SIDE A";
+  font-family: "DM Sans", sans-serif;
+  font-size: .54rem;
+  letter-spacing: .18em;
+}
+.album-art {
+  border-radius: 50% !important;
+  background:
+    radial-gradient(circle, #263d55 0 12%, #b88788 12.5% 15%, #172638 15.5% 18%, #263d55 18.5% 100%) !important;
+  box-shadow: 0 0 0 1px rgba(243,239,230,.16), 12px 16px 35px rgba(0,0,0,.18) !important;
+}
+.album-art img { border-radius: 50%; }
+.album-card:has(.visualizer.is-playing) .album-art { animation: motif-record 5s linear infinite; }
+@keyframes motif-record { to { transform: rotate(360deg); } }
+
+/* Quiz: marginal notes and ruled paper */
+.quiz-section {
+  background:
+    linear-gradient(90deg, transparent 0 7.8%, rgba(184,135,136,.10) 8%, transparent 8.2%),
+    repeating-linear-gradient(0deg, transparent 0 38px, rgba(41,43,43,.055) 39px),
+    var(--motif-ivory) !important;
+}
+.quiz-card {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 38px, rgba(41,43,43,.055) 39px),
+    rgba(232,224,211,.44);
+}
+
+/* Bucket: notes on warm desk paper */
+.bucket-section {
+  background:
+    radial-gradient(circle at 87% 18%, rgba(255,255,255,.26), transparent 22%),
+    repeating-linear-gradient(0deg, rgba(41,43,43,.010) 0 1px, transparent 1px 7px),
+    var(--motif-parchment) !important;
+}
+.bucket-item {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 31px, rgba(41,43,43,.045) 32px),
+    rgba(243,239,230,.72);
+  box-shadow: 5px 7px 0 rgba(41,43,43,.055);
+}
+
+/* Future: faint contour and postal marks */
+.future-section {
+  background:
+    repeating-linear-gradient(115deg, transparent 0 90px, rgba(41,43,43,.016) 91px 92px),
+    radial-gradient(circle at 20% 28%, transparent 0 46px, rgba(41,43,43,.025) 47px 48px, transparent 49px),
+    linear-gradient(145deg, var(--motif-paper), var(--motif-parchment)) !important;
+}
+.future-card::after {
+  border: 1px dotted rgba(41,43,43,.22);
+  background: var(--motif-paper);
+}
+
+/* Memory jar: soft still-light and warm shadow */
+.jar-section {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255,255,255,.52), transparent 24%),
+    linear-gradient(145deg, var(--motif-ivory), var(--motif-blush)) !important;
+}
+
+/* Final: dark last page with oversized barely visible word */
+.finale-section {
+  background:
+    radial-gradient(circle at 72% 30%, rgba(135,152,164,.20), transparent 24%),
+    repeating-radial-gradient(circle at 30% 60%, transparent 0 48px, rgba(182,194,199,.018) 49px 50px),
+    linear-gradient(145deg, #172638, #253746) !important;
+}
+.finale-section::after {
+  position: absolute;
+  right: -2%;
+  bottom: -.12em;
+  content: "always";
+  color: rgba(243,239,230,.055);
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(9rem,22vw,22rem);
+  line-height: .7;
+  pointer-events: none;
+}
+
+/* Keep photographs, paper and buttons square or lightly imperfect */
+.photo-note,
+.memory-view__photo,
+.story-card__photo,
+.final-photo,
+.reason-card,
+.open-envelope,
+.future-card,
+.quiz-card,
+.bucket-item,
+.memory-note,
+.unfolded-letter,
+.lightbox-content,
+.letter-modal__paper,
+.memory-view__panel,
+.reason-modal__card {
+  border-radius: 1px;
+}
+
+@media (max-width:760px) {
+  body::after { width: 72px; height: 72px; right: 8px; bottom: 10px; }
+  body::before { opacity: .68; }
+  .music-section::before { left: 18px; bottom: 16px; }
+  .open-section::before { width: 96px; height: 60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .album-card:has(.visualizer.is-playing) .album-art { animation: none; }
+}

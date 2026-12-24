@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#bdddf7">
+    <meta name="description" content="A little look back at our story.">
+    <title>Our Story</title>
+    <link rel="stylesheet" href="story.css">
+    <link rel="stylesheet" href="blue.css">
+    <link rel="stylesheet" href="storybook.css">
+    <script src="story.js" defer></script>
+  </head>
+  <body>
+    <a class="story-back" href="anniversary.html" aria-label="Back to the anniversary home">←</a>
+    <div class="story-particles" aria-hidden="true"></div>
+
+    <header class="story-intro">
+      <p class="story-label">A LITTLE LOOK BACK AT US</p>
+      <h1>Our Story</h1>
+      <p class="story-subtitle">Every little moment brought us here.</p>
+      <span class="intro-star" aria-hidden="true">✦</span>
+    </header>
+
+    <main class="story-main">
+      <ol class="timeline" id="storyTimeline" aria-label="Relationship timeline"></ol>
+    </main>
+
+    <div class="memory-view" id="memoryView" hidden>
+      <button class="memory-view__scrim" type="button" data-close-memory aria-label="Close memory"></button>
+      <section class="memory-view__panel" role="dialog" aria-modal="true" aria-labelledby="memoryTitle" aria-describedby="memoryDescription">
+        <button class="memory-view__close" type="button" data-close-memory aria-label="Close memory">×</button>
+        <p class="memory-view__date" id="memoryDate"></p>
+        <h2 id="memoryTitle">A memory</h2>
+        <p class="memory-view__description" id="memoryDescription"></p>
+        <div class="memory-view__photo" id="memoryPhotoArea">
+          <div class="memory-view__placeholder" id="memoryPlaceholder" aria-hidden="true">✦</div>
+          <img id="memoryImage" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" hidden>
+        </div>
+        <label class="photo-upload">
+          <input id="memoryPhotoInput" type="file" accept="image/*">
+          <span aria-hidden="true">＋</span> Add a photograph
+        </label>
+      </section>
+    </div>
+  </body>
+</html>
