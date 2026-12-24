@@ -67,6 +67,10 @@ function openLightbox(index, opener) {
   if (item.type === "video") {
     lightboxImage.hidden = true;
     lightboxVideo.hidden = false;
+    lightboxVideo.controls = true;
+    lightboxVideo.loop = false;
+    lightboxVideo.playsInline = true;
+    lightboxVideo.preload = "metadata";
     lightboxVideo.src = item.src;
   } else {
     lightboxVideo.pause();
@@ -105,13 +109,34 @@ $("#lightboxPrev").addEventListener("click", () => stepLightbox(-1));
 $("#lightboxNext").addEventListener("click", () => stepLightbox(1));
 
 const letterContent = [
-  ["Open when you miss me.", "Write your own comforting note for when you miss me."],
-  ["Open when you're sad.", "Write a gentle note reminding her she does not have to carry a hard day alone."],
-  ["Open when you need encouragement.", "Add your personal words of support and encouragement here."],
-  ["Open when you cannot sleep.", "Write a quiet, reassuring note for a late night."],
-  ["Open when you're happy.", "Add a note that celebrates her good news and happy moments."],
-  ["Open when you want to smile.", "Add an inside joke or a funny memory that you provide."],
-  ["Open when you need a reminder of how much you mean to me.", "Write your own reminder of what you appreciate about her."],
+  [
+    "Open when you miss me.",
+    "If you are missing me right now, pause for a moment and remember that you are never as far from me as distance or silence may make you feel. You are held in my thoughts more often than you know. Until we can be together again, imagine me holding you close and reminding you that I love you. I am always choosing you, myloveee."
+  ],
+  [
+    "Open when you're sad.",
+    "I wish I could be right beside you and hold you until the sadness feels lighter. You do not have to pretend to be strong every moment. It is okay to rest, to cry, and to take everything one breath at a time. Please be gentle with yourself today. You are loved, you are cared for, and I am here for you."
+  ],
+  [
+    "Open when you need encouragement.",
+    "You are stronger than the difficult moments trying to make you forget that. I have seen how hard you try, how much heart you put into the people and things you love, and how bravely you keep moving forward. You do not have to handle everything alone. Take a deep breath, trust yourself, and remember that I am cheering for you always."
+  ],
+  [
+    "Open when you cannot sleep.",
+    "If your mind will not quiet down tonight, let this letter be a soft place to rest. Release the thoughts you cannot solve right now. Tomorrow can wait until it arrives. Imagine me sitting beside you, keeping you company until your eyes feel heavy. You are safe, you are loved, and your heart can rest for now."
+  ],
+  [
+    "Open when you're happy.",
+    "I hope this letter finds you smiling. Stay in this moment for as long as you can. Celebrate every good feeling, every little victory, and every reason you feel proud today. Your happiness matters deeply to me, and I am always happy knowing you are having a beautiful moment. Keep this joy close, myloveee."
+  ],
+  [
+    "Open when you want to smile.",
+    "Come here for a small reminder: I am grateful that life introduced me to you, and I am still amazed that I get to make memories with you. You probably have your own funny way of looking right now, and somehow even that is probably cute. I hope this little note gives you the smile you were looking for."
+  ],
+  [
+    "Open when you need a reminder of how much you mean to me.",
+    "You mean more to me than I can ever fully explain. I love the person you are, the way you make ordinary moments feel special, and the future I want to share with you. You are not too much, not hard to love, and never someone I want to lose. I am proud of you, grateful for you, and so deeply in love with you."
+  ]
 ];
 const envelopeGrid = $("#letterEnvelopes");
 const letterModal = $("#letterModal");
@@ -197,8 +222,17 @@ audio.addEventListener("timeupdate", () => {
 seek.addEventListener("input", () => {
   if (Number.isFinite(audio.duration)) {
     audio.currentTime = Number(seek.value);
-    sendTrackVideoCommand("seekTo", [audio.currentTime, true]);
   }
+});
+audio.addEventListener("seeked", () => {
+  sendTrackVideoCommand("mute");
+  sendTrackVideoCommand("seekTo", [audio.currentTime, true]);
+  if (scrapbookYouTubeReady && scrapbookYouTubePlayer) {
+    scrapbookYouTubePlayer.mute();
+    scrapbookYouTubePlayer.seekTo(audio.currentTime, true);
+    if (!audio.paused) scrapbookYouTubePlayer.playVideo();
+  }
+  if (!audio.paused) sendTrackVideoCommand("playVideo");
 });
 
 const quizQuestions = [
@@ -431,6 +465,80 @@ audio.addEventListener("play", renderTrackList);
 audio.addEventListener("pause", renderTrackList);
 
 let currentTrackVideoId = null;
+let trackYouTubePlayer = null;
+let trackYouTubeReady = false;
+let trackYouTubePendingStart = false;
+let trackSyncTimer = null;
+let scrapbookYouTubePlayer = null;
+let scrapbookYouTubeReady = false;
+let pendingTrackVideo = null;
+
+function loadScrapbookYouTubePlayer(videoId, startTime = 0) {
+  if (!videoId) return;
+
+  pendingTrackVideo = { videoId, startTime };
+  trackVideoFrame.hidden = false;
+  albumSymbol.hidden = true;
+  openTrackVideo.hidden = false;
+
+  if (window.YT?.Player) {
+    createScrapbookYouTubePlayer(videoId, startTime);
+  } else if (!document.querySelector('script[data-scrapbook-youtube-api]')) {
+    const api = document.createElement("script");
+    api.src = "https://www.youtube.com/iframe_api";
+    api.dataset.scrapbookYoutubeApi = "true";
+    document.head.append(api);
+  }
+}
+
+function createScrapbookYouTubePlayer(videoId, startTime = 0) {
+  pendingTrackVideo = { videoId, startTime };
+
+  if (scrapbookYouTubePlayer) {
+    scrapbookYouTubePlayer.loadVideoById(videoId, startTime);
+    scrapbookYouTubePlayer.mute();
+    scrapbookYouTubePlayer.setVolume(0);
+    return;
+  }
+
+  trackVideoFrame.hidden = false;
+  scrapbookYouTubePlayer = new YT.Player(trackVideoFrame, {
+    width: "100%",
+    height: "100%",
+    videoId,
+    playerVars: {
+      autoplay: 1,
+      mute: 1,
+      controls: 1,
+      rel: 0,
+      modestbranding: 1,
+      playsinline: 1,
+      start: Math.floor(startTime)
+    },
+    events: {
+      onReady(event) {
+        scrapbookYouTubeReady = true;
+        event.target.mute();
+        event.target.setVolume(0);
+        if (!audio.paused) event.target.playVideo();
+        else event.target.pauseVideo();
+      },
+      onStateChange(event) {
+        if (event.data === YT.PlayerState.PLAYING) {
+          event.target.mute();
+          event.target.setVolume(0);
+        }
+      }
+    }
+  });
+}
+
+window.onYouTubeIframeAPIReady = () => {
+  if (pendingTrackVideo) {
+    createScrapbookYouTubePlayer(pendingTrackVideo.videoId, pendingTrackVideo.startTime);
+  }
+};
+ensureYouTubeApiLoaded();
 
 function sendTrackVideoCommand(command, args = []) {
   if (!trackVideoFrame?.contentWindow) return;
@@ -442,26 +550,34 @@ function startTrackVideo() {
   const videoId = tracks[trackIndex].videoId;
   if (!videoId) { stopTrackVideo(); return; }
 
-  const startTime = Math.floor(audio.currentTime || 0);
-  const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&controls=1&rel=0&modestbranding=1&playsinline=1&start=${startTime}&enablejsapi=1`;
+  currentTrackVideoId = videoId;
+  loadScrapbookYouTubePlayer(videoId, audio.currentTime || 0);
 
-  trackVideoFrame.hidden = false;
-  albumSymbol.hidden = true;
-  openTrackVideo.hidden = false;
+  window.clearInterval(trackSyncTimer);
+  trackSyncTimer = window.setInterval(() => {
+    if (audio.paused) return;
 
-  if (currentTrackVideoId !== videoId || trackVideoFrame.src !== embedUrl) {
-    currentTrackVideoId = videoId;
-    trackVideoFrame.src = embedUrl;
-  } else {
-    sendTrackVideoCommand("seekTo", [startTime, true]);
-    sendTrackVideoCommand("mute");
-    sendTrackVideoCommand("playVideo");
-  }
+    if (scrapbookYouTubeReady && scrapbookYouTubePlayer) {
+      scrapbookYouTubePlayer.mute();
+      scrapbookYouTubePlayer.setVolume(0);
+      if (scrapbookYouTubePlayer.getPlayerState() !== YT.PlayerState.PLAYING) {
+        scrapbookYouTubePlayer.playVideo();
+      }
+      const videoTime = scrapbookYouTubePlayer.getCurrentTime();
+      if (Math.abs(videoTime - audio.currentTime) > 1.5) {
+        scrapbookYouTubePlayer.seekTo(audio.currentTime, true);
+      }
+    }
+  }, 750);
 }
 
 function stopTrackVideo() {
+  window.clearInterval(trackSyncTimer);
+  trackSyncTimer = null;
+  if (scrapbookYouTubeReady && scrapbookYouTubePlayer) {
+    scrapbookYouTubePlayer.pauseVideo();
+  }
   sendTrackVideoCommand("pauseVideo");
-  trackVideoFrame.removeAttribute("src");
   trackVideoFrame.hidden = true;
   albumSymbol.hidden = false;
   openTrackVideo.hidden = true;
@@ -472,4 +588,8 @@ openTrackVideo?.addEventListener("click", () => {
   if (trackIndex < 0) return;
   const videoId = tracks[trackIndex].videoId;
   if (videoId) window.open(`https://www.youtube.com/watch?v=${videoId}`, "_blank", "noopener,noreferrer");
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !lightbox.hidden) closeLightbox();
 });

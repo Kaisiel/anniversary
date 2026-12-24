@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="refresh" content="0; url=main-letter-v2.html">
+    <meta name="theme-color" content="#dceafa">
+    <title>The Main Letter</title>
+    <link rel="stylesheet" href="main-letter.css">
+  </head>
+  <body>
+    <a class="letter-back" href="anniversary.html" aria-label="Back to the anniversary home">←</a>
+
+    <main class="main-letter-page">
+      <header class="letter-heading">
+        <p>The Main Letter</p>
+        <h1>My WIfeyyy</h1>
+      </header>
+
+      <article class="letter-sheet" aria-label="A letter to my love">
+        <span class="letter-heart" aria-hidden="true">♡</span>
+        <p class="letter-salutation">HAPPY ANNIVERSARY POO,</p>
+
+        <p>Idk kung asa ko mag start Ani HAHAHAH. Idk what to say, kung Wala ko nag storya storya atong about sa setup Kay mao basi toh ang sulod Ani HAHAHA. I guess I start with thank youuu loveee, for this wonderful year that you made me experience. This year will always be my favorite because your with me, even karon na Dili kaau tah okay even okay ragud tah pero Dili tah okay HHAHAHA ambot rajud nimo pero di jud ko maabot sa conclusion na you are hard to lovee po Kay you are not, maybe easy paman Gani Kay hulaton ra nako na you will finally come home to me?? Or regain energy enough to rest on me HAHAHAHAH, And waiting or having patience for something like that is really not that hard if you genuinely want it.</p>
+
+        <p>Also even what's going on nato right now doesn't change  all the good I experienced with you. So I stay, I keep choosing youu because you deserve someone who stays even when it's easy to just leave, your the only one I ever wanna experience more things with, The only one I want. Only youu ra myloveee and maybe pagsubok ra dei ni, maybe mas maging closer dei tah because Ani, I hope ma ing ana, we already know napud man Ang spark won't really stay forever jud.</p>
+
+        <p>Mao basi ning pinaka Gamay nako na letter sa imoha or message. Basta thank youu Soo much for everything, also I'm proud of youu poo (ayna pangutana asa), and kaya mo yang pagsubok na kinakaharap mo Basta nandito lang Ako always here to support you and here for youu, iloveeyouusoomuchh poo Hindi po Ako mawawala kagaya ng kanta sa ilalim na inaalay ko Sayo HAPPY ANNIVERSARY LOVEEYYY.</p>
+
+        <p class="letter-signature">With all my love,<br><strong>Your Loveee</strong></p>
+
+        <div class="letter-media">
+          <section class="song-box" aria-label="Hindi Ako Mawawala song">
+            <p class="song-kicker">A SONG FOR YOU</p>
+            <h2>Hindi Ako Mawawala</h2>
+            <button type="button" class="song-play-button" id="songPlayButton" aria-label="Play Hindi Ako Mawawala">
+              <span aria-hidden="true">▶</span> Play Song
+            </button>
+            <p class="song-status" id="songStatus" aria-live="polite"></p>
+            <audio id="letterSong" controls preload="metadata">
+              <source src="assets/soundtrack/Hindi%20Ako%20Mawawala%20(c)%20El%20Manu%20(Official%20Lyric%20Video).mp3" type="audio/mpeg">
+              Your browser does not support the audio player.
+            </audio>
+            <div class="song-timeline">
+              <span id="songCurrentTime">0:00</span>
+              <input id="songSeek" type="range" min="0" max="283" value="0" step="0.1" aria-label="Skip to a part of the song">
+              <span id="songDuration">4:43</span>
+            </div>
+          </section>
+
+          <section class="video-box" aria-label="Hindi Ako Mawawala YouTube video">
+            <iframe
+              id="letterYouTube"
+              src="https://www.youtube-nocookie.com/embed/3zp0BPaqsS8?enablejsapi=1&rel=0&modestbranding=1&mute=1&playsinline=1"
+              title="Hindi Ako Mawawala - El Manu"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </section>
+        </div>
+      </article>
+    </main>
+
+    <script>
+      const letterSong = document.getElementById("letterSong");
+      const songPlayButton = document.getElementById("songPlayButton");
+      const songStatus = document.getElementById("songStatus");
+      const songSeek = document.getElementById("songSeek");
+      const songCurrentTime = document.getElementById("songCurrentTime");
+      const songDuration = document.getElementById("songDuration");
+      const songBox = document.querySelector(".song-box");
+      let youtubePlayer = null;
+      let youtubeReady = false;
+      let syncRequested = false;
+      let isSeeking = false;
+      let videoScrubbing = false;
+      let songInView = false;
+
+      letterSong.volume = 1;
+
+      function formatSongTime(seconds) {
+        if (!Number.isFinite(seconds)) return "0:00";
+        const minutes = Math.floor(seconds / 60);
+        const remainingSeconds = Math.floor(seconds % 60);
+        return `${minutes}:${remainingSeconds.toString().padStart(2, "0")}`;
+      }
+
+      letterSong.addEventListener("loadedmetadata", () => {
+        const duration = letterSong.duration || 283;
+        songSeek.max = duration;
+        songDuration.textContent = formatSongTime(duration);
+      });
+
+      letterSong.addEventListener("timeupdate", () => {
+        songSeek.value = letterSong.currentTime;
+        songCurrentTime.textContent = formatSongTime(letterSong.currentTime);
+      });
+
+      songSeek.addEventListener("input", () => {
+        isSeeking = true;
+        const seekTime = Number(songSeek.value);
+        letterSong.currentTime = seekTime;
+        songCurrentTime.textContent = formatSongTime(seekTime);
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.seekTo(seekTime, true);
+          if (!letterSong.paused) youtubePlayer.playVideo();
+          else youtubePlayer.pauseVideo();
+        }
+      });
+
+      songSeek.addEventListener("change", () => {
+        window.setTimeout(() => { isSeeking = false; }, 150);
+      });
+
+      letterSong.addEventListener("seeking", () => { isSeeking = true; });
+      letterSong.addEventListener("seeked", () => {
+        isSeeking = false;
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          if (!letterSong.paused) youtubePlayer.playVideo();
+          else youtubePlayer.pauseVideo();
+        }
+      });
+
+      function createYouTubePlayer() {
+        youtubePlayer = new YT.Player("letterYouTube", {
+          events: {
+            onReady(event) {
+              youtubeReady = true;
+              event.target.mute();
+              event.target.setVolume(0);
+              if (syncRequested) startSynchronizedPlayback();
+            },
+            onStateChange(event) {
+              if (event.data === YT.PlayerState.PLAYING && syncRequested) {
+                event.target.mute();
+                event.target.setVolume(0);
+              }
+            }
+          }
+        });
+      }
+
+      window.onYouTubeIframeAPIReady = createYouTubePlayer;
+
+      async function startSynchronizedPlayback() {
+        if (!youtubeReady) {
+          syncRequested = true;
+          songStatus.textContent = "Loading synchronized video...";
+          return;
+        }
+
+        syncRequested = true;
+        if (letterSong.ended) letterSong.currentTime = 0;
+
+        youtubePlayer.mute();
+        youtubePlayer.setVolume(0);
+
+        letterSong.muted = false;
+        letterSong.volume = 1;
+        try {
+          await letterSong.play();
+        } catch (error) {
+          syncRequested = false;
+          youtubePlayer.pauseVideo();
+          songStatus.textContent = "Tap Play Song to begin audio.";
+          return;
+        }
+
+        youtubePlayer.seekTo(letterSong.currentTime, true);
+        youtubePlayer.playVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+      }
+
+      function pauseSynchronizedPlayback() {
+        syncRequested = false;
+        letterSong.pause();
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+      }
+
+      async function toggleLetterSong() {
+        if (!letterSong.paused) {
+          pauseSynchronizedPlayback();
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+          return;
+        }
+        await startSynchronizedPlayback();
+      }
+
+      songPlayButton.addEventListener("click", toggleLetterSong);
+
+      letterSong.addEventListener("play", () => {
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.mute();
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          youtubePlayer.playVideo();
+        }
+      });
+
+      letterSong.addEventListener("pause", () => {
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        if (!letterSong.ended) {
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+        }
+      });
+
+      letterSong.addEventListener("ended", () => {
+        syncRequested = false;
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Again';
+        songStatus.textContent = "Finished";
+      });
+
+      letterSong.addEventListener("seeked", () => {
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          if (!letterSong.paused) youtubePlayer.playVideo();
+          else youtubePlayer.pauseVideo();
+        }
+      });
+
+      function createYouTubePlayer() {
+        youtubePlayer = new YT.Player("letterYouTube", {
+          events: {
+            onReady(event) {
+              youtubeReady = true;
+              event.target.mute();
+              event.target.setVolume(0);
+              if (syncRequested) startSynchronizedPlayback();
+            },
+            onStateChange(event) {
+              if (event.data === YT.PlayerState.PLAYING && syncRequested) {
+                event.target.mute();
+                event.target.setVolume(0);
+              }
+            }
+          }
+        });
+      }
+
+      window.onYouTubeIframeAPIReady = createYouTubePlayer;
+
+      async function startSynchronizedPlayback() {
+        if (!youtubeReady) {
+          syncRequested = true;
+          songStatus.textContent = "Loading synchronized video...";
+          return;
+        }
+
+        syncRequested = true;
+        if (letterSong.ended) letterSong.currentTime = 0;
+
+        youtubePlayer.mute();
+        youtubePlayer.setVolume(0);
+
+        letterSong.muted = false;
+        letterSong.volume = 1;
+        try {
+          await letterSong.play();
+        } catch (error) {
+          syncRequested = false;
+          youtubePlayer.pauseVideo();
+          songStatus.textContent = "Tap Play Song to begin audio.";
+          return;
+        }
+
+        youtubePlayer.seekTo(letterSong.currentTime, true);
+        youtubePlayer.playVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+      }
+
+      function pauseSynchronizedPlayback() {
+        syncRequested = false;
+        letterSong.pause();
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+      }
+
+      async function toggleLetterSong() {
+        if (!letterSong.paused) {
+          pauseSynchronizedPlayback();
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+          return;
+        }
+        await startSynchronizedPlayback();
+      }
+
+      songPlayButton.addEventListener("click", toggleLetterSong);
+
+      letterSong.addEventListener("play", () => {
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.mute();
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          youtubePlayer.playVideo();
+        }
+      });
+
+      letterSong.addEventListener("pause", () => {
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        if (!letterSong.ended) {
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+        }
+      });
+
+      letterSong.addEventListener("ended", () => {
+        syncRequested = false;
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Again';
+        songStatus.textContent = "Finished";
+      });
+
+      letterSong.addEventListener("seeked", () => {
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          if (!letterSong.paused) youtubePlayer.playVideo();
+          else youtubePlayer.pauseVideo();
+        }
+      });
+
+      function createYouTubePlayer() {
+        youtubePlayer = new YT.Player("letterYouTube", {
+          events: {
+            onReady(event) {
+              youtubeReady = true;
+              event.target.mute();
+              event.target.setVolume(0);
+              if (syncRequested) startSynchronizedPlayback();
+            },
+            onStateChange(event) {
+              if (event.data === YT.PlayerState.PLAYING && syncRequested) {
+                event.target.mute();
+                event.target.setVolume(0);
+              }
+            }
+          }
+        });
+      }
+
+      window.onYouTubeIframeAPIReady = createYouTubePlayer;
+
+      async function startSynchronizedPlayback() {
+        if (!youtubeReady) {
+          syncRequested = true;
+          songStatus.textContent = "Loading synchronized video...";
+          return;
+        }
+
+        syncRequested = true;
+        if (letterSong.ended) letterSong.currentTime = 0;
+
+        youtubePlayer.mute();
+        youtubePlayer.setVolume(0);
+
+        letterSong.muted = false;
+        letterSong.volume = 1;
+        try {
+          await letterSong.play();
+        } catch (error) {
+          syncRequested = false;
+          youtubePlayer.pauseVideo();
+          songStatus.textContent = "Tap Play Song to begin audio.";
+          return;
+        }
+
+        youtubePlayer.seekTo(letterSong.currentTime, true);
+        youtubePlayer.playVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+      }
+
+      function pauseSynchronizedPlayback() {
+        syncRequested = false;
+        letterSong.pause();
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+      }
+
+      async function toggleLetterSong() {
+        if (!letterSong.paused) {
+          pauseSynchronizedPlayback();
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+          return;
+        }
+        await startSynchronizedPlayback();
+      }
+
+      songPlayButton.addEventListener("click", toggleLetterSong);
+
+      letterSong.addEventListener("play", () => {
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.mute();
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          youtubePlayer.playVideo();
+        }
+      });
+
+      letterSong.addEventListener("pause", () => {
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        if (!letterSong.ended) {
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+        }
+      });
+
+      letterSong.addEventListener("ended", () => {
+        syncRequested = false;
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Again';
+        songStatus.textContent = "Finished";
+      });
+
+      letterSong.addEventListener("seeked", () => {
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          if (!letterSong.paused) youtubePlayer.playVideo();
+          else youtubePlayer.pauseVideo();
+        }
+      });
+
+      function createYouTubePlayer() {
+        youtubePlayer = new YT.Player("letterYouTube", {
+          events: {
+            onReady(event) {
+              youtubeReady = true;
+              event.target.mute();
+              event.target.setVolume(0);
+              if (syncRequested) startSynchronizedPlayback();
+            },
+            onStateChange(event) {
+              if (event.data === YT.PlayerState.PLAYING && syncRequested) {
+                event.target.mute();
+                event.target.setVolume(0);
+              }
+            }
+          }
+        });
+      }
+
+      window.onYouTubeIframeAPIReady = createYouTubePlayer;
+
+      async function startSynchronizedPlayback() {
+        if (!youtubeReady) {
+          syncRequested = true;
+          songStatus.textContent = "Loading synchronized video...";
+          return;
+        }
+
+        syncRequested = true;
+        if (letterSong.ended) letterSong.currentTime = 0;
+
+        youtubePlayer.mute();
+        youtubePlayer.setVolume(0);
+
+        letterSong.muted = false;
+        letterSong.volume = 1;
+        try {
+          await letterSong.play();
+        } catch (error) {
+          syncRequested = false;
+          youtubePlayer.pauseVideo();
+          songStatus.textContent = "Tap Play Song to begin audio.";
+          return;
+        }
+
+        youtubePlayer.seekTo(letterSong.currentTime, true);
+        youtubePlayer.playVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+      }
+
+      function pauseSynchronizedPlayback() {
+        syncRequested = false;
+        letterSong.pause();
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+      }
+
+      async function toggleLetterSong() {
+        if (!letterSong.paused) {
+          pauseSynchronizedPlayback();
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+          return;
+        }
+        await startSynchronizedPlayback();
+      }
+
+      songPlayButton.addEventListener("click", toggleLetterSong);
+
+      letterSong.addEventListener("play", () => {
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.mute();
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          youtubePlayer.playVideo();
+        }
+      });
+
+      letterSong.addEventListener("pause", () => {
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        if (!letterSong.ended) {
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+        }
+      });
+
+      letterSong.addEventListener("ended", () => {
+        syncRequested = false;
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Again';
+        songStatus.textContent = "Finished";
+      });
+
+      letterSong.addEventListener("seeked", () => {
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          if (!letterSong.paused) youtubePlayer.playVideo();
+          else youtubePlayer.pauseVideo();
+        }
+      });
+
+      function createYouTubePlayer() {
+        youtubePlayer = new YT.Player("letterYouTube", {
+          events: {
+            onReady(event) {
+              youtubeReady = true;
+              event.target.mute();
+              event.target.setVolume(0);
+              if (syncRequested) startSynchronizedPlayback();
+            },
+            onStateChange(event) {
+              if (event.data === YT.PlayerState.PLAYING && syncRequested) {
+                event.target.mute();
+                event.target.setVolume(0);
+              }
+            }
+          }
+        });
+      }
+
+      window.onYouTubeIframeAPIReady = createYouTubePlayer;
+
+      async function startSynchronizedPlayback() {
+        if (!youtubeReady) {
+          syncRequested = true;
+          songStatus.textContent = "Loading synchronized video...";
+          return;
+        }
+
+        syncRequested = true;
+        if (letterSong.ended) letterSong.currentTime = 0;
+
+        youtubePlayer.mute();
+        youtubePlayer.setVolume(0);
+
+        letterSong.muted = false;
+        letterSong.volume = 1;
+        try {
+          await letterSong.play();
+        } catch (error) {
+          syncRequested = false;
+          youtubePlayer.pauseVideo();
+          songStatus.textContent = "Tap Play Song to begin audio.";
+          return;
+        }
+
+        youtubePlayer.seekTo(letterSong.currentTime, true);
+        youtubePlayer.playVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+      }
+
+      function pauseSynchronizedPlayback() {
+        syncRequested = false;
+        letterSong.pause();
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+      }
+
+      async function toggleLetterSong() {
+        if (!letterSong.paused) {
+          pauseSynchronizedPlayback();
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+          return;
+        }
+        await startSynchronizedPlayback();
+      }
+
+      songPlayButton.addEventListener("click", toggleLetterSong);
+
+      letterSong.addEventListener("play", () => {
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.mute();
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          youtubePlayer.playVideo();
+        }
+      });
+
+      letterSong.addEventListener("pause", () => {
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        if (!letterSong.ended) {
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+        }
+      });
+
+      letterSong.addEventListener("ended", () => {
+        syncRequested = false;
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Again';
+        songStatus.textContent = "Finished";
+      });
+
+      letterSong.addEventListener("seeked", () => {
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          if (!letterSong.paused) youtubePlayer.playVideo();
+          else youtubePlayer.pauseVideo();
+        }
+      });
+
+      function createYouTubePlayer() {
+        youtubePlayer = new YT.Player("letterYouTube", {
+          events: {
+            onReady(event) {
+              youtubeReady = true;
+              event.target.mute();
+              event.target.setVolume(0);
+              if (syncRequested) startSynchronizedPlayback();
+            },
+            onStateChange(event) {
+              if (event.data === YT.PlayerState.PLAYING && syncRequested) {
+                event.target.mute();
+                event.target.setVolume(0);
+              }
+            }
+          }
+        });
+      }
+
+      window.onYouTubeIframeAPIReady = createYouTubePlayer;
+
+      async function startSynchronizedPlayback() {
+        if (!youtubeReady) {
+          syncRequested = true;
+          songStatus.textContent = "Loading synchronized video...";
+          return;
+        }
+
+        syncRequested = true;
+        if (letterSong.ended) letterSong.currentTime = 0;
+
+        youtubePlayer.mute();
+        youtubePlayer.setVolume(0);
+
+        letterSong.muted = false;
+        letterSong.volume = 1;
+        try {
+          await letterSong.play();
+        } catch (error) {
+          syncRequested = false;
+          youtubePlayer.pauseVideo();
+          songStatus.textContent = "Tap Play Song to begin audio.";
+          return;
+        }
+
+        youtubePlayer.seekTo(letterSong.currentTime, true);
+        youtubePlayer.playVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+      }
+
+      function pauseSynchronizedPlayback() {
+        syncRequested = false;
+        letterSong.pause();
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+      }
+
+      async function toggleLetterSong() {
+        if (!letterSong.paused) {
+          pauseSynchronizedPlayback();
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+          return;
+        }
+        await startSynchronizedPlayback();
+      }
+
+      songPlayButton.addEventListener("click", toggleLetterSong);
+
+      letterSong.addEventListener("play", () => {
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.mute();
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          youtubePlayer.playVideo();
+        }
+      });
+
+      letterSong.addEventListener("pause", () => {
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        if (!letterSong.ended) {
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+        }
+      });
+
+      letterSong.addEventListener("ended", () => {
+        syncRequested = false;
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Again';
+        songStatus.textContent = "Finished";
+      });
+
+      letterSong.addEventListener("seeked", () => {
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          if (!letterSong.paused) youtubePlayer.playVideo();
+          else youtubePlayer.pauseVideo();
+        }
+      });
+
+      function createYouTubePlayer() {
+        youtubePlayer = new YT.Player("letterYouTube", {
+          events: {
+            onReady(event) {
+              youtubeReady = true;
+              event.target.mute();
+              event.target.setVolume(0);
+              if (syncRequested) startSynchronizedPlayback();
+            },
+            onStateChange(event) {
+              if (event.data === YT.PlayerState.PLAYING && syncRequested) {
+                event.target.mute();
+                event.target.setVolume(0);
+              }
+            }
+          }
+        });
+      }
+
+      window.onYouTubeIframeAPIReady = createYouTubePlayer;
+
+      async function startSynchronizedPlayback() {
+        if (!youtubeReady) {
+          syncRequested = true;
+          songStatus.textContent = "Loading synchronized video...";
+          return;
+        }
+
+        syncRequested = true;
+        if (letterSong.ended) letterSong.currentTime = 0;
+
+        youtubePlayer.mute();
+        youtubePlayer.setVolume(0);
+
+        letterSong.muted = false;
+        letterSong.volume = 1;
+        try {
+          await letterSong.play();
+        } catch (error) {
+          syncRequested = false;
+          youtubePlayer.pauseVideo();
+          songStatus.textContent = "Tap Play Song to begin audio.";
+          return;
+        }
+
+        youtubePlayer.seekTo(letterSong.currentTime, true);
+        youtubePlayer.playVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+      }
+
+      function pauseSynchronizedPlayback() {
+        syncRequested = false;
+        letterSong.pause();
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+      }
+
+      async function toggleLetterSong() {
+        if (!letterSong.paused) {
+          pauseSynchronizedPlayback();
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+          return;
+        }
+        await startSynchronizedPlayback();
+      }
+
+      songPlayButton.addEventListener("click", toggleLetterSong);
+
+      letterSong.addEventListener("play", () => {
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.mute();
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          youtubePlayer.playVideo();
+        }
+      });
+
+      letterSong.addEventListener("pause", () => {
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        if (!letterSong.ended) {
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+        }
+      });
+
+      letterSong.addEventListener("ended", () => {
+        syncRequested = false;
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Again';
+        songStatus.textContent = "Finished";
+      });
+
+      letterSong.addEventListener("seeked", () => {
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          if (!letterSong.paused) youtubePlayer.playVideo();
+          else youtubePlayer.pauseVideo();
+        }
+      });
+
+      function createYouTubePlayer() {
+        youtubePlayer = new YT.Player("letterYouTube", {
+          events: {
+            onReady(event) {
+              youtubeReady = true;
+              event.target.mute();
+              event.target.setVolume(0);
+              if (syncRequested) startSynchronizedPlayback();
+            },
+            onStateChange(event) {
+              if (event.data === YT.PlayerState.PLAYING && syncRequested) {
+                event.target.mute();
+                event.target.setVolume(0);
+              }
+            }
+          }
+        });
+      }
+
+      window.onYouTubeIframeAPIReady = createYouTubePlayer;
+
+      async function startSynchronizedPlayback() {
+        if (!youtubeReady) {
+          syncRequested = true;
+          songStatus.textContent = "Loading synchronized video...";
+          return;
+        }
+
+        syncRequested = true;
+        if (letterSong.ended) letterSong.currentTime = 0;
+
+        youtubePlayer.mute();
+        youtubePlayer.setVolume(0);
+
+        letterSong.muted = false;
+        letterSong.volume = 1;
+        try {
+          await letterSong.play();
+        } catch (error) {
+          syncRequested = false;
+          youtubePlayer.pauseVideo();
+          songStatus.textContent = "Tap Play Song to begin audio.";
+          return;
+        }
+
+        youtubePlayer.seekTo(letterSong.currentTime, true);
+        youtubePlayer.playVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+      }
+
+      function pauseSynchronizedPlayback() {
+        syncRequested = false;
+        letterSong.pause();
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+      }
+
+      async function toggleLetterSong() {
+        if (!letterSong.paused) {
+          pauseSynchronizedPlayback();
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+          return;
+        }
+        await startSynchronizedPlayback();
+      }
+
+      songPlayButton.addEventListener("click", toggleLetterSong);
+
+      letterSong.addEventListener("play", () => {
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.mute();
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          youtubePlayer.playVideo();
+        }
+      });
+
+      letterSong.addEventListener("pause", () => {
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        if (!letterSong.ended) {
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+        }
+      });
+
+      letterSong.addEventListener("ended", () => {
+        syncRequested = false;
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Again';
+        songStatus.textContent = "Finished";
+      });
+
+      letterSong.addEventListener("seeked", () => {
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          if (!letterSong.paused) youtubePlayer.playVideo();
+          else youtubePlayer.pauseVideo();
+        }
+      });
+
+      function createYouTubePlayer() {
+        youtubePlayer = new YT.Player("letterYouTube", {
+          events: {
+            onReady(event) {
+              youtubeReady = true;
+              event.target.mute();
+              event.target.setVolume(0);
+              if (syncRequested) startSynchronizedPlayback();
+            },
+            onStateChange(event) {
+              if (event.data === YT.PlayerState.PLAYING && syncRequested) {
+                event.target.mute();
+                event.target.setVolume(0);
+              }
+            }
+          }
+        });
+      }
+
+      window.onYouTubeIframeAPIReady = createYouTubePlayer;
+
+      async function startSynchronizedPlayback() {
+        if (!youtubeReady) {
+          syncRequested = true;
+          songStatus.textContent = "Loading synchronized video...";
+          return;
+        }
+
+        syncRequested = true;
+        if (letterSong.ended) letterSong.currentTime = 0;
+
+        youtubePlayer.mute();
+        youtubePlayer.setVolume(0);
+
+        letterSong.muted = false;
+        letterSong.volume = 1;
+        try {
+          await letterSong.play();
+        } catch (error) {
+          syncRequested = false;
+          youtubePlayer.pauseVideo();
+          songStatus.textContent = "Tap Play Song to begin audio.";
+          return;
+        }
+
+        youtubePlayer.seekTo(letterSong.currentTime, true);
+        youtubePlayer.playVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+      }
+
+      function pauseSynchronizedPlayback() {
+        syncRequested = false;
+        letterSong.pause();
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+      }
+
+      async function toggleLetterSong() {
+        if (!letterSong.paused) {
+          pauseSynchronizedPlayback();
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+          return;
+        }
+        await startSynchronizedPlayback();
+      }
+
+      songPlayButton.addEventListener("click", toggleLetterSong);
+
+      letterSong.addEventListener("play", () => {
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.mute();
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          youtubePlayer.playVideo();
+        }
+      });
+
+      letterSong.addEventListener("pause", () => {
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        if (!letterSong.ended) {
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+        }
+      });
+
+      letterSong.addEventListener("ended", () => {
+        syncRequested = false;
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Again';
+        songStatus.textContent = "Finished";
+      });
+
+      letterSong.addEventListener("seeked", () => {
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          if (!letterSong.paused) youtubePlayer.playVideo();
+          else youtubePlayer.pauseVideo();
+        }
+      });
+
+      function createYouTubePlayer() {
+        youtubePlayer = new YT.Player("letterYouTube", {
+          events: {
+            onReady(event) {
+              youtubeReady = true;
+              event.target.mute();
+              event.target.setVolume(0);
+              if (syncRequested) startSynchronizedPlayback();
+            },
+            onStateChange(event) {
+              if (event.data === YT.PlayerState.PLAYING && syncRequested) {
+                event.target.mute();
+                event.target.setVolume(0);
+              }
+            }
+          }
+        });
+      }
+
+      window.onYouTubeIframeAPIReady = createYouTubePlayer;
+
+      async function startSynchronizedPlayback() {
+        if (!youtubeReady) {
+          syncRequested = true;
+          songStatus.textContent = "Loading synchronized video...";
+          return;
+        }
+
+        syncRequested = true;
+        if (letterSong.ended) letterSong.currentTime = 0;
+
+        youtubePlayer.mute();
+        youtubePlayer.setVolume(0);
+
+        letterSong.muted = false;
+        letterSong.volume = 1;
+        try {
+          await letterSong.play();
+        } catch (error) {
+          syncRequested = false;
+          youtubePlayer.pauseVideo();
+          songStatus.textContent = "Tap Play Song to begin audio.";
+          return;
+        }
+
+        youtubePlayer.seekTo(letterSong.currentTime, true);
+        youtubePlayer.playVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+      }
+
+      function pauseSynchronizedPlayback() {
+        syncRequested = false;
+        letterSong.pause();
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+      }
+
+      async function toggleLetterSong() {
+        if (!letterSong.paused) {
+          pauseSynchronizedPlayback();
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+          return;
+        }
+        await startSynchronizedPlayback();
+      }
+
+      songPlayButton.addEventListener("click", toggleLetterSong);
+
+      letterSong.addEventListener("play", () => {
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.mute();
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          youtubePlayer.playVideo();
+        }
+      });
+
+      letterSong.addEventListener("pause", () => {
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        if (!letterSong.ended) {
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+        }
+      });
+
+      letterSong.addEventListener("ended", () => {
+        syncRequested = false;
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Again';
+        songStatus.textContent = "Finished";
+      });
+
+      letterSong.addEventListener("seeked", () => {
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          if (!letterSong.paused) youtubePlayer.playVideo();
+          else youtubePlayer.pauseVideo();
+        }
+      });
+
+      function createYouTubePlayer() {
+        youtubePlayer = new YT.Player("letterYouTube", {
+          events: {
+            onReady(event) {
+              youtubeReady = true;
+              event.target.mute();
+              event.target.setVolume(0);
+              if (syncRequested) startSynchronizedPlayback();
+            },
+            onStateChange(event) {
+              if (event.data === YT.PlayerState.PLAYING && syncRequested) {
+                event.target.mute();
+                event.target.setVolume(0);
+              }
+            }
+          }
+        });
+      }
+
+      window.onYouTubeIframeAPIReady = createYouTubePlayer;
+
+      async function startSynchronizedPlayback() {
+        if (!youtubeReady) {
+          syncRequested = true;
+          songStatus.textContent = "Loading synchronized video...";
+          return;
+        }
+
+        syncRequested = true;
+        if (letterSong.ended) letterSong.currentTime = 0;
+
+        youtubePlayer.mute();
+        youtubePlayer.setVolume(0);
+
+        letterSong.muted = false;
+        letterSong.volume = 1;
+        try {
+          await letterSong.play();
+        } catch (error) {
+          syncRequested = false;
+          youtubePlayer.pauseVideo();
+          songStatus.textContent = "Tap Play Song to begin audio.";
+          return;
+        }
+
+        youtubePlayer.seekTo(letterSong.currentTime, true);
+        youtubePlayer.playVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+      }
+
+      function pauseSynchronizedPlayback() {
+        syncRequested = false;
+        letterSong.pause();
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+      }
+
+      async function toggleLetterSong() {
+        if (!letterSong.paused) {
+          pauseSynchronizedPlayback();
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+          return;
+        }
+        await startSynchronizedPlayback();
+      }
+
+      songPlayButton.addEventListener("click", toggleLetterSong);
+
+      letterSong.addEventListener("play", () => {
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.mute();
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          youtubePlayer.playVideo();
+        }
+      });
+
+      letterSong.addEventListener("pause", () => {
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        if (!letterSong.ended) {
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+        }
+      });
+
+      letterSong.addEventListener("ended", () => {
+        syncRequested = false;
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Again';
+        songStatus.textContent = "Finished";
+      });
+
+      letterSong.addEventListener("seeked", () => {
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          if (!letterSong.paused) youtubePlayer.playVideo();
+          else youtubePlayer.pauseVideo();
+        }
+      });
+
+      function createYouTubePlayer() {
+        youtubePlayer = new YT.Player("letterYouTube", {
+          events: {
+            onReady(event) {
+              youtubeReady = true;
+              event.target.mute();
+              event.target.setVolume(0);
+              if (syncRequested) startSynchronizedPlayback();
+            },
+            onStateChange(event) {
+              if (event.data === YT.PlayerState.PLAYING && syncRequested) {
+                event.target.mute();
+                event.target.setVolume(0);
+              }
+            }
+          }
+        });
+      }
+
+      window.onYouTubeIframeAPIReady = createYouTubePlayer;
+
+      async function startSynchronizedPlayback() {
+        if (!youtubeReady) {
+          syncRequested = true;
+          songStatus.textContent = "Loading synchronized video...";
+          return;
+        }
+
+        syncRequested = true;
+        if (letterSong.ended) letterSong.currentTime = 0;
+
+        youtubePlayer.mute();
+        youtubePlayer.setVolume(0);
+
+        letterSong.muted = false;
+        letterSong.volume = 1;
+        try {
+          await letterSong.play();
+        } catch (error) {
+          syncRequested = false;
+          youtubePlayer.pauseVideo();
+          songStatus.textContent = "Tap Play Song to begin audio.";
+          return;
+        }
+
+        youtubePlayer.seekTo(letterSong.currentTime, true);
+        youtubePlayer.playVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+      }
+
+      function pauseSynchronizedPlayback() {
+        syncRequested = false;
+        letterSong.pause();
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+      }
+
+      async function toggleLetterSong() {
+        if (!letterSong.paused) {
+          pauseSynchronizedPlayback();
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+          return;
+        }
+        await startSynchronizedPlayback();
+      }
+
+      songPlayButton.addEventListener("click", toggleLetterSong);
+
+      letterSong.addEventListener("play", () => {
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.mute();
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          youtubePlayer.playVideo();
+        }
+      });
+
+      letterSong.addEventListener("pause", () => {
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        if (!letterSong.ended) {
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+        }
+      });
+
+      letterSong.addEventListener("ended", () => {
+        syncRequested = false;
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Again';
+        songStatus.textContent = "Finished";
+      });
+
+      letterSong.addEventListener("seeked", () => {
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          if (!letterSong.paused) youtubePlayer.playVideo();
+          else youtubePlayer.pauseVideo();
+        }
+      });
+
+      function createYouTubePlayer() {
+        youtubePlayer = new YT.Player("letterYouTube", {
+          events: {
+            onReady(event) {
+              youtubeReady = true;
+              event.target.mute();
+              event.target.setVolume(0);
+              if (syncRequested) startSynchronizedPlayback();
+            },
+            onStateChange(event) {
+              if (event.data === YT.PlayerState.PLAYING && syncRequested) {
+                event.target.mute();
+                event.target.setVolume(0);
+              }
+            }
+          }
+        });
+      }
+
+      window.onYouTubeIframeAPIReady = createYouTubePlayer;
+
+      async function startSynchronizedPlayback() {
+        if (!youtubeReady) {
+          syncRequested = true;
+          songStatus.textContent = "Loading synchronized video...";
+          return;
+        }
+
+        syncRequested = true;
+        if (letterSong.ended) letterSong.currentTime = 0;
+
+        youtubePlayer.mute();
+        youtubePlayer.setVolume(0);
+
+        letterSong.muted = false;
+        letterSong.volume = 1;
+        try {
+          await letterSong.play();
+        } catch (error) {
+          syncRequested = false;
+          youtubePlayer.pauseVideo();
+          songStatus.textContent = "Tap Play Song to begin audio.";
+          return;
+        }
+
+        youtubePlayer.seekTo(letterSong.currentTime, true);
+        youtubePlayer.playVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+      }
+
+      function pauseSynchronizedPlayback() {
+        syncRequested = false;
+        letterSong.pause();
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+      }
+
+      async function toggleLetterSong() {
+        if (!letterSong.paused) {
+          pauseSynchronizedPlayback();
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+          return;
+        }
+        await startSynchronizedPlayback();
+      }
+
+      songPlayButton.addEventListener("click", toggleLetterSong);
+
+      letterSong.addEventListener("play", () => {
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.mute();
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          youtubePlayer.playVideo();
+        }
+      });
+
+      letterSong.addEventListener("pause", () => {
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        if (!letterSong.ended) {
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+        }
+      });
+
+      letterSong.addEventListener("ended", () => {
+        syncRequested = false;
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Again';
+        songStatus.textContent = "Finished";
+      });
+
+      letterSong.addEventListener("seeked", () => {
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          if (!letterSong.paused) youtubePlayer.playVideo();
+          else youtubePlayer.pauseVideo();
+        }
+      });
+
+      function createYouTubePlayer() {
+        youtubePlayer = new YT.Player("letterYouTube", {
+          events: {
+            onReady(event) {
+              youtubeReady = true;
+              event.target.mute();
+              event.target.setVolume(0);
+              if (syncRequested) startSynchronizedPlayback();
+            },
+            onStateChange(event) {
+              if (event.data === YT.PlayerState.PLAYING && syncRequested) {
+                event.target.mute();
+                event.target.setVolume(0);
+              }
+            }
+          }
+        });
+      }
+
+      window.onYouTubeIframeAPIReady = createYouTubePlayer;
+
+      async function startSynchronizedPlayback() {
+        if (!youtubeReady) {
+          syncRequested = true;
+          songStatus.textContent = "Loading synchronized video...";
+          return;
+        }
+
+        syncRequested = true;
+        if (letterSong.ended) letterSong.currentTime = 0;
+
+        youtubePlayer.mute();
+        youtubePlayer.setVolume(0);
+
+        letterSong.muted = false;
+        letterSong.volume = 1;
+        try {
+          await letterSong.play();
+        } catch (error) {
+          syncRequested = false;
+          youtubePlayer.pauseVideo();
+          songStatus.textContent = "Tap Play Song to begin audio.";
+          return;
+        }
+
+        youtubePlayer.seekTo(letterSong.currentTime, true);
+        youtubePlayer.playVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+      }
+
+      function pauseSynchronizedPlayback() {
+        syncRequested = false;
+        letterSong.pause();
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+      }
+
+      async function toggleLetterSong() {
+        if (!letterSong.paused) {
+          pauseSynchronizedPlayback();
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+          return;
+        }
+        await startSynchronizedPlayback();
+      }
+
+      songPlayButton.addEventListener("click", toggleLetterSong);
+
+      letterSong.addEventListener("play", () => {
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.mute();
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          youtubePlayer.playVideo();
+        }
+      });
+
+      letterSong.addEventListener("pause", () => {
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        if (!letterSong.ended) {
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+        }
+      });
+
+      letterSong.addEventListener("ended", () => {
+        syncRequested = false;
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Again';
+        songStatus.textContent = "Finished";
+      });
+
+      letterSong.addEventListener("seeked", () => {
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          if (!letterSong.paused) youtubePlayer.playVideo();
+          else youtubePlayer.pauseVideo();
+        }
+      });
+
+      function createYouTubePlayer() {
+        youtubePlayer = new YT.Player("letterYouTube", {
+          events: {
+            onReady(event) {
+              youtubeReady = true;
+              event.target.mute();
+              event.target.setVolume(0);
+              if (syncRequested) startSynchronizedPlayback();
+            },
+            onStateChange(event) {
+              if (event.data === YT.PlayerState.PLAYING && syncRequested) {
+                event.target.mute();
+                event.target.setVolume(0);
+              }
+            }
+          }
+        });
+      }
+
+      window.onYouTubeIframeAPIReady = createYouTubePlayer;
+
+      async function startSynchronizedPlayback() {
+        if (!youtubeReady) {
+          syncRequested = true;
+          songStatus.textContent = "Loading synchronized video...";
+          return;
+        }
+
+        syncRequested = true;
+        if (letterSong.ended) letterSong.currentTime = 0;
+
+        youtubePlayer.mute();
+        youtubePlayer.setVolume(0);
+
+        letterSong.muted = false;
+        letterSong.volume = 1;
+        try {
+          await letterSong.play();
+        } catch (error) {
+          syncRequested = false;
+          youtubePlayer.pauseVideo();
+          songStatus.textContent = "Tap Play Song to begin audio.";
+          return;
+        }
+
+        youtubePlayer.seekTo(letterSong.currentTime, true);
+        youtubePlayer.playVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+      }
+
+      function pauseSynchronizedPlayback() {
+        syncRequested = false;
+        letterSong.pause();
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+      }
+
+      async function toggleLetterSong() {
+        if (!letterSong.paused) {
+          pauseSynchronizedPlayback();
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+          return;
+        }
+        await startSynchronizedPlayback();
+      }
+
+      songPlayButton.addEventListener("click", toggleLetterSong);
+
+      letterSong.addEventListener("play", () => {
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.mute();
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          youtubePlayer.playVideo();
+        }
+      });
+
+      letterSong.addEventListener("pause", () => {
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        if (!letterSong.ended) {
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+        }
+      });
+
+      letterSong.addEventListener("ended", () => {
+        syncRequested = false;
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Again';
+        songStatus.textContent = "Finished";
+      });
+
+      letterSong.addEventListener("seeked", () => {
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          if (!letterSong.paused) youtubePlayer.playVideo();
+          else youtubePlayer.pauseVideo();
+        }
+      });
+
+      function createYouTubePlayer() {
+        youtubePlayer = new YT.Player("letterYouTube", {
+          events: {
+            onReady(event) {
+              youtubeReady = true;
+              event.target.mute();
+              event.target.setVolume(0);
+              if (syncRequested) startSynchronizedPlayback();
+            },
+            onStateChange(event) {
+              if (event.data === YT.PlayerState.PLAYING && syncRequested) {
+                event.target.mute();
+                event.target.setVolume(0);
+              }
+            }
+          }
+        });
+      }
+
+      window.onYouTubeIframeAPIReady = createYouTubePlayer;
+
+      async function startSynchronizedPlayback() {
+        if (!youtubeReady) {
+          syncRequested = true;
+          songStatus.textContent = "Loading synchronized video...";
+          return;
+        }
+
+        syncRequested = true;
+        if (letterSong.ended) letterSong.currentTime = 0;
+
+        youtubePlayer.mute();
+        youtubePlayer.setVolume(0);
+
+        letterSong.muted = false;
+        letterSong.volume = 1;
+        try {
+          await letterSong.play();
+        } catch (error) {
+          syncRequested = false;
+          youtubePlayer.pauseVideo();
+          songStatus.textContent = "Tap Play Song to begin audio.";
+          return;
+        }
+
+        youtubePlayer.seekTo(letterSong.currentTime, true);
+        youtubePlayer.playVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+      }
+
+      function pauseSynchronizedPlayback() {
+        syncRequested = false;
+        letterSong.pause();
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+      }
+
+      async function toggleLetterSong() {
+        if (!letterSong.paused) {
+          pauseSynchronizedPlayback();
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+          return;
+        }
+        await startSynchronizedPlayback();
+      }
+
+      songPlayButton.addEventListener("click", toggleLetterSong);
+
+      letterSong.addEventListener("play", () => {
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.mute();
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          youtubePlayer.playVideo();
+        }
+      });
+
+      letterSong.addEventListener("pause", () => {
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        if (!letterSong.ended) {
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+        }
+      });
+
+      letterSong.addEventListener("ended", () => {
+        syncRequested = false;
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Again';
+        songStatus.textContent = "Finished";
+      });
+
+      letterSong.addEventListener("seeked", () => {
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          if (!letterSong.paused) youtubePlayer.playVideo();
+          else youtubePlayer.pauseVideo();
+        }
+      });
+
+      function createYouTubePlayer() {
+        youtubePlayer = new YT.Player("letterYouTube", {
+          events: {
+            onReady(event) {
+              youtubeReady = true;
+              event.target.mute();
+              event.target.setVolume(0);
+              if (syncRequested) startSynchronizedPlayback();
+            },
+            onStateChange(event) {
+              if (event.data === YT.PlayerState.PLAYING && syncRequested) {
+                event.target.mute();
+                event.target.setVolume(0);
+              }
+            }
+          }
+        });
+      }
+
+      window.onYouTubeIframeAPIReady = createYouTubePlayer;
+
+      async function startSynchronizedPlayback() {
+        if (!youtubeReady) {
+          syncRequested = true;
+          songStatus.textContent = "Loading synchronized video...";
+          return;
+        }
+
+        syncRequested = true;
+        if (letterSong.ended) letterSong.currentTime = 0;
+
+        youtubePlayer.mute();
+        youtubePlayer.setVolume(0);
+
+        letterSong.muted = false;
+        letterSong.volume = 1;
+        try {
+          await letterSong.play();
+        } catch (error) {
+          syncRequested = false;
+          youtubePlayer.pauseVideo();
+          songStatus.textContent = "Tap Play Song to begin audio.";
+          return;
+        }
+
+        youtubePlayer.seekTo(letterSong.currentTime, true);
+        youtubePlayer.playVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+      }
+
+      function pauseSynchronizedPlayback() {
+        syncRequested = false;
+        letterSong.pause();
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+      }
+
+      async function toggleLetterSong() {
+        if (!letterSong.paused) {
+          pauseSynchronizedPlayback();
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+          return;
+        }
+        await startSynchronizedPlayback();
+      }
+
+      songPlayButton.addEventListener("click", toggleLetterSong);
+
+      letterSong.addEventListener("play", () => {
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.mute();
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          youtubePlayer.playVideo();
+        }
+      });
+
+      letterSong.addEventListener("pause", () => {
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        if (!letterSong.ended) {
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+        }
+      });
+
+      letterSong.addEventListener("ended", () => {
+        syncRequested = false;
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Again';
+        songStatus.textContent = "Finished";
+      });
+
+      letterSong.addEventListener("seeked", () => {
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          if (!letterSong.paused) youtubePlayer.playVideo();
+          else youtubePlayer.pauseVideo();
+        }
+      });
+
+      function createYouTubePlayer() {
+        youtubePlayer = new YT.Player("letterYouTube", {
+          events: {
+            onReady(event) {
+              youtubeReady = true;
+              event.target.mute();
+              event.target.setVolume(0);
+              if (syncRequested) startSynchronizedPlayback();
+            },
+            onStateChange(event) {
+              if (event.data === YT.PlayerState.PLAYING && syncRequested) {
+                event.target.mute();
+                event.target.setVolume(0);
+              }
+            }
+          }
+        });
+      }
+
+      window.onYouTubeIframeAPIReady = createYouTubePlayer;
+
+      async function startSynchronizedPlayback() {
+        if (!youtubeReady) {
+          syncRequested = true;
+          songStatus.textContent = "Loading synchronized video...";
+          return;
+        }
+
+        syncRequested = true;
+        if (letterSong.ended) letterSong.currentTime = 0;
+
+        youtubePlayer.mute();
+        youtubePlayer.setVolume(0);
+
+        letterSong.muted = false;
+        letterSong.volume = 1;
+        try {
+          await letterSong.play();
+        } catch (error) {
+          syncRequested = false;
+          youtubePlayer.pauseVideo();
+          songStatus.textContent = "Tap Play Song to begin audio.";
+          return;
+        }
+
+        youtubePlayer.seekTo(letterSong.currentTime, true);
+        youtubePlayer.playVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+      }
+
+      function pauseSynchronizedPlayback() {
+        syncRequested = false;
+        letterSong.pause();
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+      }
+
+      async function toggleLetterSong() {
+        if (!letterSong.paused) {
+          pauseSynchronizedPlayback();
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+          return;
+        }
+        await startSynchronizedPlayback();
+      }
+
+      songPlayButton.addEventListener("click", toggleLetterSong);
+
+      letterSong.addEventListener("play", () => {
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.mute();
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          youtubePlayer.playVideo();
+        }
+      });
+
+      letterSong.addEventListener("pause", () => {
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        if (!letterSong.ended) {
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+        }
+      });
+
+      letterSong.addEventListener("ended", () => {
+        syncRequested = false;
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Again';
+        songStatus.textContent = "Finished";
+      });
+
+      letterSong.addEventListener("seeked", () => {
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          if (!letterSong.paused) youtubePlayer.playVideo();
+          else youtubePlayer.pauseVideo();
+        }
+      });
+
+      function createYouTubePlayer() {
+        youtubePlayer = new YT.Player("letterYouTube", {
+          events: {
+            onReady(event) {
+              youtubeReady = true;
+              event.target.mute();
+              event.target.setVolume(0);
+              if (syncRequested) startSynchronizedPlayback();
+            },
+            onStateChange(event) {
+              if (event.data === YT.PlayerState.PLAYING && syncRequested) {
+                event.target.mute();
+                event.target.setVolume(0);
+              }
+            }
+          }
+        });
+      }
+
+      window.onYouTubeIframeAPIReady = createYouTubePlayer;
+
+      async function startSynchronizedPlayback() {
+        if (!youtubeReady) {
+          syncRequested = true;
+          songStatus.textContent = "Loading synchronized video...";
+          return;
+        }
+
+        syncRequested = true;
+        if (letterSong.ended) letterSong.currentTime = 0;
+
+        youtubePlayer.mute();
+        youtubePlayer.setVolume(0);
+
+        letterSong.muted = false;
+        letterSong.volume = 1;
+        try {
+          await letterSong.play();
+        } catch (error) {
+          syncRequested = false;
+          youtubePlayer.pauseVideo();
+          songStatus.textContent = "Tap Play Song to begin audio.";
+          return;
+        }
+
+        youtubePlayer.seekTo(letterSong.currentTime, true);
+        youtubePlayer.playVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+      }
+
+      function pauseSynchronizedPlayback() {
+        syncRequested = false;
+        letterSong.pause();
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+      }
+
+      async function toggleLetterSong() {
+        if (!letterSong.paused) {
+          pauseSynchronizedPlayback();
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+          return;
+        }
+        await startSynchronizedPlayback();
+      }
+
+      songPlayButton.addEventListener("click", toggleLetterSong);
+
+      letterSong.addEventListener("play", () => {
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.mute();
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          youtubePlayer.playVideo();
+        }
+      });
+
+      letterSong.addEventListener("pause", () => {
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        if (!letterSong.ended) {
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+        }
+      });
+
+      letterSong.addEventListener("ended", () => {
+        syncRequested = false;
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Again';
+        songStatus.textContent = "Finished";
+      });
+
+      letterSong.addEventListener("seeked", () => {
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          if (!letterSong.paused) youtubePlayer.playVideo();
+          else youtubePlayer.pauseVideo();
+        }
+      });
+
+      function createYouTubePlayer() {
+        youtubePlayer = new YT.Player("letterYouTube", {
+          events: {
+            onReady(event) {
+              youtubeReady = true;
+              event.target.mute();
+              event.target.setVolume(0);
+              if (syncRequested) startSynchronizedPlayback();
+            },
+            onStateChange(event) {
+              if (event.data === YT.PlayerState.PLAYING && syncRequested) {
+                event.target.mute();
+                event.target.setVolume(0);
+              }
+            }
+          }
+        });
+      }
+
+      window.onYouTubeIframeAPIReady = createYouTubePlayer;
+
+      async function startSynchronizedPlayback() {
+        if (!youtubeReady) {
+          syncRequested = true;
+          songStatus.textContent = "Loading synchronized video...";
+          return;
+        }
+
+        syncRequested = true;
+        if (letterSong.ended) letterSong.currentTime = 0;
+
+        youtubePlayer.mute();
+        youtubePlayer.setVolume(0);
+
+        letterSong.muted = false;
+        letterSong.volume = 1;
+        try {
+          await letterSong.play();
+        } catch (error) {
+          syncRequested = false;
+          youtubePlayer.pauseVideo();
+          songStatus.textContent = "Tap Play Song to begin audio.";
+          return;
+        }
+
+        youtubePlayer.seekTo(letterSong.currentTime, true);
+        youtubePlayer.playVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+      }
+
+      function pauseSynchronizedPlayback() {
+        syncRequested = false;
+        letterSong.pause();
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+      }
+
+      async function toggleLetterSong() {
+        if (!letterSong.paused) {
+          pauseSynchronizedPlayback();
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+          return;
+        }
+        await startSynchronizedPlayback();
+      }
+
+      songPlayButton.addEventListener("click", toggleLetterSong);
+
+      letterSong.addEventListener("play", () => {
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.mute();
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          youtubePlayer.playVideo();
+        }
+      });
+
+      letterSong.addEventListener("pause", () => {
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        if (!letterSong.ended) {
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+        }
+      });
+
+      letterSong.addEventListener("ended", () => {
+        syncRequested = false;
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Again';
+        songStatus.textContent = "Finished";
+      });
+
+      letterSong.addEventListener("seeked", () => {
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          if (!letterSong.paused) youtubePlayer.playVideo();
+          else youtubePlayer.pauseVideo();
+        }
+      });
+
+      function createYouTubePlayer() {
+        youtubePlayer = new YT.Player("letterYouTube", {
+          events: {
+            onReady(event) {
+              youtubeReady = true;
+              event.target.mute();
+              event.target.setVolume(0);
+              if (syncRequested) startSynchronizedPlayback();
+            },
+            onStateChange(event) {
+              if (event.data === YT.PlayerState.PLAYING && syncRequested) {
+                event.target.mute();
+                event.target.setVolume(0);
+              }
+            }
+          }
+        });
+      }
+
+      window.onYouTubeIframeAPIReady = createYouTubePlayer;
+
+      async function startSynchronizedPlayback() {
+        if (!youtubeReady) {
+          syncRequested = true;
+          songStatus.textContent = "Loading synchronized video...";
+          return;
+        }
+
+        syncRequested = true;
+        if (letterSong.ended) letterSong.currentTime = 0;
+
+        youtubePlayer.mute();
+        youtubePlayer.setVolume(0);
+
+        letterSong.muted = false;
+        letterSong.volume = 1;
+        try {
+          await letterSong.play();
+        } catch (error) {
+          syncRequested = false;
+          youtubePlayer.pauseVideo();
+          songStatus.textContent = "Tap Play Song to begin audio.";
+          return;
+        }
+
+        youtubePlayer.seekTo(letterSong.currentTime, true);
+        youtubePlayer.playVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+      }
+
+      function pauseSynchronizedPlayback() {
+        syncRequested = false;
+        letterSong.pause();
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+      }
+
+      async function toggleLetterSong() {
+        if (!letterSong.paused) {
+          pauseSynchronizedPlayback();
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+          return;
+        }
+        await startSynchronizedPlayback();
+      }
+
+      songPlayButton.addEventListener("click", toggleLetterSong);
+
+      letterSong.addEventListener("play", () => {
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.mute();
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          youtubePlayer.playVideo();
+        }
+      });
+
+      letterSong.addEventListener("pause", () => {
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        if (!letterSong.ended) {
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+        }
+      });
+
+      letterSong.addEventListener("ended", () => {
+        syncRequested = false;
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Again';
+        songStatus.textContent = "Finished";
+      });
+
+      letterSong.addEventListener("seeked", () => {
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          if (!letterSong.paused) youtubePlayer.playVideo();
+          else youtubePlayer.pauseVideo();
+        }
+      });
+
+      function createYouTubePlayer() {
+        youtubePlayer = new YT.Player("letterYouTube", {
+          events: {
+            onReady(event) {
+              youtubeReady = true;
+              event.target.mute();
+              event.target.setVolume(0);
+              if (syncRequested) startSynchronizedPlayback();
+            },
+            onStateChange(event) {
+              if (event.data === YT.PlayerState.PLAYING && syncRequested) {
+                event.target.mute();
+                event.target.setVolume(0);
+              }
+            }
+          }
+        });
+      }
+
+      window.onYouTubeIframeAPIReady = createYouTubePlayer;
+
+      async function startSynchronizedPlayback() {
+        if (!youtubeReady) {
+          syncRequested = true;
+          songStatus.textContent = "Loading synchronized video...";
+          return;
+        }
+
+        syncRequested = true;
+        if (letterSong.ended) letterSong.currentTime = 0;
+
+        youtubePlayer.mute();
+        youtubePlayer.setVolume(0);
+
+        letterSong.muted = false;
+        letterSong.volume = 1;
+        try {
+          await letterSong.play();
+        } catch (error) {
+          syncRequested = false;
+          youtubePlayer.pauseVideo();
+          songStatus.textContent = "Tap Play Song to begin audio.";
+          return;
+        }
+
+        youtubePlayer.seekTo(letterSong.currentTime, true);
+        youtubePlayer.playVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+      }
+
+      function pauseSynchronizedPlayback() {
+        syncRequested = false;
+        letterSong.pause();
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+      }
+
+      async function toggleLetterSong() {
+        if (!letterSong.paused) {
+          pauseSynchronizedPlayback();
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+          return;
+        }
+        await startSynchronizedPlayback();
+      }
+
+      songPlayButton.addEventListener("click", toggleLetterSong);
+
+      letterSong.addEventListener("play", () => {
+        songPlayButton.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        songStatus.textContent = "Now playing";
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.mute();
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          youtubePlayer.playVideo();
+        }
+      });
+
+      letterSong.addEventListener("pause", () => {
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        if (!letterSong.ended) {
+          songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          songStatus.textContent = "Paused";
+        }
+      });
+
+      letterSong.addEventListener("ended", () => {
+        syncRequested = false;
+        if (youtubePlayer && youtubeReady) youtubePlayer.pauseVideo();
+        songPlayButton.innerHTML = '<span aria-hidden="true">▶</span> Play Again';
+        songStatus.textContent = "Finished";
+      });
+
+      letterSong.addEventListener("seeked", () => {
+        if (youtubePlayer && youtubeReady) {
+          youtubePlayer.seekTo(letterSong.currentTime, true);
+          if (!letterSong.paused) youtubePlayer.playVideo();
+          else youtubePlayer.pauseVideo();
+        }
+      });
+    </script>
+  </body>
+</html>

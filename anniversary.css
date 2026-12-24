@@ -364,7 +364,7 @@ button { cursor: pointer; }
   z-index: 1;
   display: grid;
   width: min(940px, calc(100% - 32px));
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
   margin: -44px auto 72px;
 }
@@ -408,6 +408,8 @@ button { cursor: pointer; }
 }
 
 @media (max-width: 600px) {
+  .anniversary-pages { grid-template-columns: 1fr; }
+  html body:has(main.anniversary-pages) .anniversary-page-link:nth-child(4) { grid-column: auto; }
   .hero {
     min-height: 92svh;
     padding: 106px 20px 44px;
@@ -582,245 +584,6 @@ body:has(main.anniversary-pages)::after {
 }
 
 @media (max-width: 600px) {
-  .sky-cloud--left { top: 24%; left: -34%; transform: rotate(-5deg) scale(.82); }
-  .sky-cloud--right { top: 35%; right: -38%; transform: rotate(5deg) scale(.78); }
-  .sky-cloud--low { left: 10%; transform: rotate(-2deg) scale(.74); }
-}
-
-html body:has(main.anniversary-pages) {
-  color: #f4eadc;
-  background:
-    radial-gradient(ellipse at 50% 29%, rgba(81,111,160,.34), transparent 44%),
-    radial-gradient(ellipse at 4% 78%, rgba(68,94,139,.34), transparent 36%),
-    radial-gradient(ellipse at 96% 84%, rgba(97,72,111,.24), transparent 35%),
-    linear-gradient(155deg, #111a37 0%, #1d2949 47%, #263454 100%) !important;
-  background-attachment: fixed;
-}
-
-body:has(main.anniversary-pages)::before {
-  z-index: 0 !important;
-  background-image:
-    radial-gradient(circle, rgba(255,239,203,.9) 0 .8px, transparent 1.7px),
-    radial-gradient(circle, rgba(214,226,247,.78) 0 .7px, transparent 1.6px),
-    radial-gradient(circle, rgba(225,177,190,.72) 0 .8px, transparent 1.8px) !important;
-  background-position: 11px 20px, 48px 57px, 28px 83px !important;
-  background-size: 89px 97px, 137px 143px, 191px 179px !important;
-  opacity: .62;
-  mask-image: linear-gradient(to bottom, #000 0%, #000 74%, transparent 100%);
-}
-
-body:has(main.anniversary-pages)::after { display: none; }
-
-.storybook-sky {
-  position: fixed;
-  z-index: 0;
-  inset: 0;
-  overflow: hidden;
-  color: #f1dfb9;
-  pointer-events: none;
-}
-
-.sky-moon {
-  position: absolute;
-  top: clamp(34px, 7vh, 76px);
-  right: clamp(44px, 10vw, 150px);
-  width: clamp(76px, 10vw, 132px);
-  overflow: visible;
-  color: #f5e8c8;
-  filter: drop-shadow(0 0 14px rgba(245,226,183,.28));
-  opacity: .88;
-}
-
-.sky-constellations {
-  position: absolute;
-  top: 7%;
-  left: 50%;
-  width: min(480px, 48vw);
-  color: #f3e5c4;
-  opacity: .52;
-  transform: translateX(-50%);
-}
-
-.botanical {
-  position: fixed;
-  z-index: 1;
-  bottom: -24px;
-  width: clamp(168px, 20vw, 280px);
-  height: auto;
-  color: #b9c6dc;
-  opacity: .68;
-  filter: drop-shadow(0 2px 8px rgba(12,18,39,.2));
-}
-
-.botanical--left { left: -10px; }
-.botanical--right { right: -10px; transform: scaleX(-1); color: #c7aeb9; }
-
-.storybook-butterfly {
-  position: fixed;
-  z-index: 1;
-  width: 44px;
-  height: 36px;
-  color: #e8d5bb;
-  opacity: .76;
-  filter: drop-shadow(0 0 8px rgba(239,218,192,.3));
-}
-
-.butterfly--one {
-  top: 43%;
-  left: 11%;
-  animation: butterfly-drift-one 28s ease-in-out infinite;
-}
-
-.butterfly--two {
-  top: 57%;
-  right: 12%;
-  width: 34px;
-  animation: butterfly-drift-two 34s ease-in-out infinite;
-}
-
-.floating-petal {
-  position: fixed;
-  z-index: 1;
-  width: 10px;
-  height: 16px;
-  border: 1px solid rgba(247,224,215,.5);
-  border-radius: 90% 10% 85% 15%;
-  background: linear-gradient(145deg, rgba(240,196,199,.8), rgba(176,139,174,.38));
-  box-shadow: 0 0 9px rgba(229,180,193,.18);
-  pointer-events: none;
-}
-
-.petal--one { top: 52%; left: 27%; animation: petal-float-one 24s ease-in-out infinite; }
-.petal--two { top: 36%; right: 30%; transform: scale(.72); animation: petal-float-two 29s ease-in-out infinite; }
-.petal--three { top: 70%; left: 69%; transform: scale(.85); animation: petal-float-three 32s ease-in-out infinite; }
-
-.storybook-frame {
-  position: fixed;
-  z-index: 3;
-  inset: 16px;
-  border: 1px solid rgba(239,224,196,.38);
-  outline: 1px solid rgba(205,187,174,.13);
-  outline-offset: 5px;
-  background:
-    radial-gradient(circle at 16px 16px, #eeddbb 0 1px, transparent 2px),
-    radial-gradient(circle at calc(100% - 16px) 16px, #eeddbb 0 1px, transparent 2px),
-    radial-gradient(circle at 16px calc(100% - 16px), #eeddbb 0 1px, transparent 2px),
-    radial-gradient(circle at calc(100% - 16px) calc(100% - 16px), #eeddbb 0 1px, transparent 2px),
-    repeating-linear-gradient(90deg, transparent 0 5px, rgba(239,224,196,.14) 5px 6px, transparent 6px 11px) top/100% 1px no-repeat,
-    repeating-linear-gradient(90deg, transparent 0 5px, rgba(239,224,196,.14) 5px 6px, transparent 6px 11px) bottom/100% 1px no-repeat;
-  pointer-events: none;
-}
-
-.hero:has(.hero__inner) {
-  z-index: 1;
-  border-bottom-color: rgba(239,224,196,.23);
-  background:
-    radial-gradient(ellipse at 50% 42%, rgba(81,104,151,.18), transparent 48%),
-    linear-gradient(180deg, rgba(16,24,50,.18), rgba(24,34,63,.05)) !important;
-}
-
-.hero:has(.hero__inner)::before {
-  z-index: 0;
-  background:
-    radial-gradient(circle, rgba(255,237,195,.92) 0 .8px, transparent 1.8px) 14px 10px/71px 79px,
-    radial-gradient(circle, rgba(217,227,246,.74) 0 .7px, transparent 1.7px) 37px 29px/109px 117px,
-    repeating-conic-gradient(from 166deg at 50% -8%, transparent 0deg 9deg, rgba(242,225,194,.08) 9.5deg 10deg, transparent 10.5deg 18deg);
-  opacity: .68;
-}
-
-.hero:has(.hero__inner)::after {
-  z-index: 1;
-  background:
-    radial-gradient(ellipse 31% 9% at 6% 75%, rgba(111,133,172,.26), transparent 78%),
-    radial-gradient(ellipse 34% 11% at 95% 76%, rgba(120,104,145,.24), transparent 78%),
-    radial-gradient(ellipse 42% 13% at 50% 104%, rgba(186,166,180,.16), transparent 76%);
-  filter: blur(16px);
-}
-
-.hero:has(.hero__inner) .hero__inner { z-index: 2; }
-.hero__kicker {
-  border-color: rgba(239,224,196,.45);
-  background: rgba(25,36,67,.52);
-  color: #e5d7be;
-  box-shadow: inset 0 0 18px rgba(239,224,196,.06);
-}
-.hero h1,
-.hero h1 span {
-  color: #f5ead7;
-  text-shadow: 0 2px 0 rgba(16,24,50,.38), 0 0 26px rgba(238,218,184,.2);
-}
-.hero p:not(.hero__kicker) {
-  color: #d3d5df;
-  text-shadow: 0 1px 8px rgba(12,18,39,.36);
-}
-
-.anniversary-page-link {
-  z-index: 2;
-  border: 1px solid rgba(92,78,78,.24);
-  border-radius: 4px 4px 2px 2px;
-  background:
-    repeating-linear-gradient(0deg, transparent 0 23px, rgba(91,107,133,.055) 24px),
-    linear-gradient(145deg, rgba(255,249,235,.96), rgba(236,225,212,.94)) !important;
-  color: #273653;
-  box-shadow: 2px 5px 0 rgba(16,24,50,.2), 0 18px 34px rgba(7,12,29,.2), inset 0 1px rgba(255,255,255,.9) !important;
-  backdrop-filter: blur(8px);
-}
-
-.anniversary-page-link::before {
-  position: absolute;
-  top: -7px;
-  left: 50%;
-  width: 66px;
-  height: 17px;
-  border: 1px solid rgba(243,222,196,.3);
-  background: rgba(197,157,157,.55);
-  content: "";
-  transform: translateX(-50%) rotate(-2deg);
-}
-
-.anniversary-page-link:nth-child(2)::before { background: rgba(150,171,193,.65); transform: translateX(-50%) rotate(2deg); }
-.anniversary-page-link:nth-child(3)::before { background: rgba(209,185,151,.62); transform: translateX(-50%) rotate(-1deg); }
-.anniversary-page-link > span {
-  display: inline-grid;
-  width: max-content;
-  min-width: 38px;
-  min-height: 28px;
-  place-items: center;
-  padding: 4px 7px;
-  border: 1px dashed rgba(151,102,104,.48);
-  background: rgba(255,252,242,.6);
-  color: #9a6c75;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: .78rem;
-}
-.anniversary-page-link strong { color: #273653; }
-.anniversary-page-link small { color: #666d7d; font-family: "Caveat", cursive; font-size: 1.05rem; }
-.anniversary-page-link i { color: #a97882; }
-
-@keyframes butterfly-drift-one {
-  0%, 100% { transform: translate3d(0,0,0) rotate(-8deg); }
-  35% { transform: translate3d(18px,-24px,0) rotate(5deg); }
-  70% { transform: translate3d(-12px,-42px,0) rotate(-3deg); }
-}
-@keyframes butterfly-drift-two {
-  0%, 100% { transform: translate3d(0,0,0) rotate(8deg); }
-  40% { transform: translate3d(-22px,18px,0) rotate(-6deg); }
-  76% { transform: translate3d(14px,-28px,0) rotate(4deg); }
-}
-@keyframes petal-float-one {
-  0%, 100% { transform: translate3d(0,0,0) rotate(10deg); }
-  50% { transform: translate3d(14px,48px,0) rotate(115deg); }
-}
-@keyframes petal-float-two {
-  0%, 100% { transform: translate3d(0,0,0) rotate(-18deg) scale(.72); }
-  50% { transform: translate3d(-18px,58px,0) rotate(96deg) scale(.72); }
-}
-@keyframes petal-float-three {
-  0%, 100% { transform: translate3d(0,0,0) rotate(24deg) scale(.85); }
-  50% { transform: translate3d(12px,44px,0) rotate(132deg) scale(.85); }
-}
-
-@media (max-width: 600px) {
   .storybook-frame { inset: 9px; outline-offset: 3px; }
   .sky-moon { top: 36px; right: 36px; width: 72px; }
   .sky-constellations { top: 8%; left: auto; right: 5%; width: 62vw; transform: none; }
@@ -849,6 +612,21 @@ body:has(main.anniversary-pages)::after { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .storybook-butterfly,
   .floating-petal { animation: none !important; }
+}
+
+/* Anniversary homepage section layout */
+html body:has(main.anniversary-pages) .anniversary-pages {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+html body:has(main.anniversary-pages) .anniversary-page-link:nth-child(4) {
+  grid-column: 2;
+}
+
+/* Remove oversized standalone storybook SVG decorations from this landing page. */
+html body:has(main.anniversary-pages) .storybook-sky,
+html body:has(main.anniversary-pages) .storybook-frame {
+  display: none;
 }
 
 .anniversary-pages {

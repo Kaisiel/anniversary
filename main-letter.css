@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito:wght@400;600;700&family=Caveat:wght@500&display=swap');
+
+* { box-sizing: border-box; }
+html { min-height: 100%; scroll-behavior: smooth; }
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: #244d70;
+  font-family: "Nunito", sans-serif;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,255,255,.9), transparent 34%),
+    linear-gradient(145deg, #edf6ff 0%, #cee5f7 55%, #b3d3ec 100%);
+}
+
+.letter-back {
+  position: fixed;
+  z-index: 20;
+  top: max(22px, env(safe-area-inset-top));
+  left: max(22px, env(safe-area-inset-left));
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 50%;
+  background: rgba(255,255,255,.82);
+  color: #244d70;
+  font-size: 1.2rem;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(49,105,151,.12);
+  backdrop-filter: blur(12px);
+}
+
+.main-letter-page {
+  min-height: 100svh;
+  padding: 92px 20px 72px;
+}
+
+.letter-heading {
+  margin: 0 auto 24px;
+  text-align: center;
+}
+.letter-heading p {
+  margin: 0 0 10px;
+  color: #6689a7;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.letter-heading h1 {
+  margin: 0;
+  color: #183a63;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.letter-sheet {
+  position: relative;
+  width: min(720px, 100%);
+  min-height: 520px;
+  margin: 0 auto;
+  padding: clamp(38px, 7vw, 68px);
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 38px, rgba(106,156,193,.09) 39px),
+    linear-gradient(145deg, rgba(255,254,250,.98), rgba(248,252,255,.96));
+  box-shadow: 0 22px 60px rgba(49,105,151,.15);
+}
+.letter-heart {
+  position: absolute;
+  top: 18px;
+  right: 24px;
+  color: rgba(184,113,127,.55);
+  font-size: 1.5rem;
+}
+.letter-sheet p {
+  margin: 0 0 22px;
+  color: #4d6b84;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.18rem, 2.5vw, 1.48rem);
+  line-height: 1.72;
+}
+.letter-sheet .letter-salutation {
+  margin-bottom: 18px;
+  color: #244d70;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+}
+.letter-sheet .letter-signature {
+  margin: 30px 0 0;
+  text-align: right;
+  line-height: 1.5;
+}
+.letter-signature strong {
+  color: #183a63;
+  font-family: "Caveat", cursive;
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+.letter-media {
+  display: grid;
+  gap: 16px;
+  margin-top: 32px;
+}
+.song-box,
+.video-box {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(79,135,183,.16);
+  border-radius: 18px;
+  background: rgba(255,255,255,.76);
+  box-shadow: 0 12px 28px rgba(49,105,151,.1);
+}
+.song-box {
+  padding: 18px 20px;
+  text-align: center;
+}
+.song-box .song-kicker {
+  margin: 0 0 5px;
+  color: #6689a7;
+  font-family: "Nunito", sans-serif;
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.song-box h2 {
+  margin: 0 0 12px;
+  color: #183a63;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.55rem;
+}
+.song-box audio {
+  width: 100%;
+  height: 42px;
+}
+.song-timeline {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+  color: #6689a7;
+  font-size: .72rem;
+}
+.song-timeline input {
+  width: 100%;
+  cursor: pointer;
+  accent-color: #4f87b7;
+}
+.song-play-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 0 18px;
+  border: 1px solid rgba(255,255,255,.92);
+  border-radius: 999px;
+  background: #fff;
+  color: #355f80;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(49,105,151,.11);
+}
+.song-play-button:hover { background: #f7fbff; }
+.song-status {
+  min-height: 18px;
+  margin: 0 0 5px !important;
+  color: #6689a7 !important;
+  font-family: "Nunito", sans-serif !important;
+  font-size: .72rem !important;
+  line-height: 1.2 !important;
+}
+.video-box {
+  aspect-ratio: 16 / 9;
+  background: #183a63;
+}
+.video-box iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 560px) {
+  .main-letter-page { padding: 84px 13px 42px; }
+  .letter-heading { margin-bottom: 18px; }
+  .letter-heading h1 { font-size: clamp(2.45rem, 12vw, 3.5rem); }
+  .letter-sheet {
+    min-height: 0;
+    padding: 36px 24px 30px;
+  }
+  .letter-sheet p { line-height: 1.62; }
+}

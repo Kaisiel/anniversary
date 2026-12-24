@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#dceafa">
+    <title>The Main Letter</title>
+    <link rel="stylesheet" href="main-letter.css">
+  </head>
+  <body>
+    <a class="letter-back" href="anniversary.html" aria-label="Back to the anniversary home">←</a>
+    <main class="main-letter-page">
+      <header class="letter-heading"><p>The Main Letter</p><h1>My WIfeyyy</h1></header>
+      <article class="letter-sheet" aria-label="A letter to my love">
+        <span class="letter-heart" aria-hidden="true">♡</span>
+        <p class="letter-salutation">HAPPY ANNIVERSARY POO,</p>
+        <p>Idk kung asa ko mag start Ani HAHAHAH. Idk what to say, kung Wala ko nag storya storya atong about sa setup Kay mao basi toh ang sulod Ani HAHAHA. I guess I start with thank youuu loveee, for this wonderful year that you made me experience. This year will always be my favorite because your with me, even karon na Dili kaau tah okay even okay ragud tah pero Dili tah okay HHAHAHA ambot rajud nimo pero di jud ko maabot sa conclusion na you are hard to lovee po Kay you are not, maybe easy paman Gani Kay hulaton ra nako na you will finally come home to me?? Or regain energy enough to rest on me HAHAHAHAH, And waiting or having patience for something like that is really not that hard if you genuinely want it.</p>
+        <p>Also even what's going on nato right now doesn't change all the good I experienced with you. So I stay, I keep choosing youu because you deserve someone who stays even when it's easy to just leave, your the only one I ever wanna experience more things with, The only one I want. Only youu ra myloveee and maybe pagsubok ra dei ni, maybe mas maging closer dei tah because Ani, I hope ma ing ana, we already know napud man Ang spark won't really stay forever jud.</p>
+        <p>Mao basi ning pinaka Gamay nako na letter sa imoha or message. Basta thank youu Soo much for everything, also I'm proud of youu poo (ayna pangutana asa), and kaya mo yang pagsubok na kinakaharap mo Basta nandito lang Ako always here to support you and here for youu, iloveeyouusoomuchh poo Hindi po Ako mawawala kagaya ng kanta sa ilalim na inaalay ko Sayo HAPPY ANNIVERSARY LOVEEYYY.</p>
+        <p class="letter-signature">With all my love,<br><strong>Your Loveee</strong></p>
+        <div class="letter-media">
+          <section class="song-box" aria-label="Hindi Ako Mawawala song">
+            <p class="song-kicker">A SONG FOR YOU</p><h2>Hindi Ako Mawawala</h2>
+            <button type="button" class="song-play-button" id="songPlayButton" aria-label="Play Hindi Ako Mawawala"><span aria-hidden="true">▶</span> Play Song</button>
+            <p class="song-status" id="songStatus" aria-live="polite"></p>
+            <audio id="letterSong" controls preload="metadata">
+              <source src="assets/soundtrack/Hindi%20Ako%20Mawawala%20(c)%20El%20Manu%20(Official%20Lyric%20Video).mp3" type="audio/mpeg">
+            </audio>
+            <div class="song-timeline"><span id="songCurrentTime">0:00</span><input id="songSeek" type="range" min="0" max="283" value="0" step="0.1" aria-label="Skip to a part of the song"><span id="songDuration">4:43</span></div>
+          </section>
+          <section class="video-box" aria-label="Hindi Ako Mawawala YouTube video">
+            <iframe id="letterYouTube" src="https://www.youtube-nocookie.com/embed/3zp0BPaqsS8?enablejsapi=1&rel=0&modestbranding=1&mute=1&playsinline=1" title="Hindi Ako Mawawala - El Manu" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </section>
+        </div>
+      </article>
+    </main>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+      const song = document.querySelector('#letterSong');
+      const seek = document.querySelector('#songSeek');
+      const current = document.querySelector('#songCurrentTime');
+      const duration = document.querySelector('#songDuration');
+      const button = document.querySelector('#songPlayButton');
+      const status = document.querySelector('#songStatus');
+      const songBox = document.querySelector('.song-box');
+      let yt = null;
+      let ytReady = false;
+      let allowedToPlay = false;
+      let manualPause = false;
+      let pendingSeek = null;
+
+      function clock(value) {
+        if (!Number.isFinite(value)) return '0:00';
+        value = Math.max(0, value);
+        return `${Math.floor(value / 60)}:${Math.floor(value % 60).toString().padStart(2, '0')}`;
+      }
+
+      function syncYouTube() {
+        if (!ytReady || !yt) return;
+        yt.mute();
+        yt.seekTo(song.currentTime, true);
+        if (song.paused) yt.pauseVideo();
+        else yt.playVideo();
+      }
+
+      async function startSync() {
+        if (manualPause) return;
+        if (song.ended) song.currentTime = 0;
+        allowedToPlay = true;
+        song.muted = false;
+        try {
+          await song.play();
+          if (ytReady) syncYouTube();
+          button.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+          status.textContent = 'Now playing';
+        } catch (_) {
+          status.textContent = 'Tap Play Song to begin audio.';
+        }
+      }
+
+      window.onYouTubeIframeAPIReady = () => {
+        yt = new YT.Player('letterYouTube', {
+          events: {
+            onReady(event) {
+              ytReady = true;
+              event.target.mute();
+              event.target.setVolume(0);
+              if (allowedToPlay) startSync();
+            },
+            onStateChange(event) {
+              if (event.data === YT.PlayerState.PLAYING) {
+                event.target.mute();
+                event.target.setVolume(0);
+                if (!song.paused) yt.seekTo(song.currentTime, true);
+              }
+            }
+          }
+        });
+      };
+
+      song.addEventListener('loadedmetadata', () => {
+        seek.max = song.duration || 283;
+        duration.textContent = clock(song.duration || 283);
+        if (pendingSeek !== null) {
+          song.currentTime = pendingSeek;
+          if (ytReady) yt.seekTo(pendingSeek, true);
+          pendingSeek = null;
+        }
+      });
+      song.addEventListener('timeupdate', () => {
+        seek.value = song.currentTime;
+        current.textContent = clock(song.currentTime);
+        if (ytReady && yt && !song.paused) {
+          const difference = Math.abs(yt.getCurrentTime() - song.currentTime);
+          if (difference > 1.5) yt.seekTo(song.currentTime, true);
+        }
+      });
+      song.addEventListener('seeking', () => {
+        if (ytReady) yt.seekTo(song.currentTime, true);
+      });
+      song.addEventListener('seeked', syncYouTube);
+
+      seek.addEventListener('input', () => {
+        const time = Number(seek.value);
+        pendingSeek = time;
+        if (song.readyState >= 1) {
+          song.currentTime = time;
+          pendingSeek = null;
+        }
+      });
+
+      button.addEventListener('click', async () => {
+        if (!song.paused) {
+          manualPause = true;
+          allowedToPlay = false;
+          song.pause();
+          if (ytReady) yt.pauseVideo();
+          button.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          status.textContent = 'Paused';
+        } else {
+          manualPause = false;
+          await startSync();
+        }
+      });
+
+      song.addEventListener('play', () => {
+        manualPause = false;
+        button.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pause Song';
+        status.textContent = 'Now playing';
+        syncYouTube();
+      });
+      song.addEventListener('pause', () => {
+        if (ytReady) yt.pauseVideo();
+        if (!song.ended) {
+          button.innerHTML = '<span aria-hidden="true">▶</span> Play Song';
+          status.textContent = 'Paused';
+        }
+      });
+      song.addEventListener('ended', () => {
+        allowedToPlay = false;
+        if (ytReady) yt.pauseVideo();
+        button.innerHTML = '<span aria-hidden="true">▶</span> Play Again';
+        status.textContent = 'Finished';
+      });
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !manualPause) {
+            allowedToPlay = true;
+            startSync();
+          }
+        });
+      }, { threshold: 0.45 });
+      observer.observe(songBox);
+
+      document.addEventListener('play', event => {
+        if (event.target instanceof HTMLMediaElement && event.target !== song) {
+          manualPause = true;
+          allowedToPlay = false;
+          song.pause();
+          if (ytReady) yt.pauseVideo();
+        }
+      }, true);
+
+      ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(type => {
+        window.addEventListener(type, () => {
+          if (allowedToPlay && song.paused && !manualPause) startSync();
+        }, { passive: true });
+      });
+    </script>
+  </body>
+</html>
